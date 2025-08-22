@@ -6,9 +6,9 @@
 **Запрос**
 ```javascript
 POST /api/communications/chat/
-    {
-      "users": [] // id пользователей, которых нужно добавить в беседу
-    }
+{
+  "users": [] // id пользователей, которых нужно добавить в беседу
+}
 ```
 
 **Ответ**
@@ -109,13 +109,13 @@ POST /api/communications/chat/<chat_id>/
 **Ответ**
 ```javascript
 HTTP 201 Created
-    {
-      "id": int,
-      "created": str, // Дата-время создания, ISO, GMT+3
-      "text": str, // Текст сообщения
-      "received": bool, // Было ли сообщение прочитано (кем-либо кроме автора)
-      "user": 1, // id автора сообщения
-    }
+{
+  "id": int,
+  "created": str, // Дата-время создания, ISO, GMT+3
+  "text": str, // Текст сообщения
+  "received": bool, // Было ли сообщение прочитано (кем-либо кроме автора)
+  "user": 1, // id автора сообщения
+}
 ```
 
 [Пример](https://hockeyscout-pro-mobile.postman.co/workspace/HockeyScout-Pro-Mobile-Workspa~8d5d49cf-be25-4709-b69b-671340096091/request/36242720-2c1f5563-34b6-40ae-802d-b41c010b2ae0?action=share&source=copy-link&creator=36242720)
