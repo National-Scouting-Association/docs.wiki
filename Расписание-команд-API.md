@@ -196,6 +196,8 @@ _В url кодируется id команды team_id, но в этом зап�
 
 ## Поиск профиля упражнения
 
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
 **Запрос**
 
 Параметры запроса: 
@@ -209,22 +211,26 @@ GET /api/team/<team_id>/schedule/activity_profile/?q=&activity_type=
 **Ответ**
 ```javascript
 HTTP 200 OK
-[
-  {
-    "id": int, 
-    "saved": str, // ISO datetime
-    "name": str, maxlen=200 // Название
-    "description": str, // Описание
-    "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
-    "duration_minutes": int, // продолжительность в минутах
-    "primary_target": int, // id основной направленности ActivityTarget
-    "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
-    "scheme": int|null, // id схемы выполнения ActivityScheme
-    "author": int|null, // id пользователя-автора
-    "organization": int|null // id организации автора
-  },
-  ...
-]
+{
+  "count": 1023,
+  "next": "https://api.example.org/accounts/?limit=100&offset=500",
+  "previous": "https://api.example.org/accounts/?limit=100&offset=300",
+  "results": [
+    {
+      "id": int, 
+      "saved": str, // ISO datetime
+      "name": str, maxlen=200 // Название
+      "description": str, // Описание
+      "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+      "duration_minutes": int, // продолжительность в минутах
+      "primary_target": int, // id основной направленности ActivityTarget
+      "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+      "scheme": int|null, // id схемы выполнения ActivityScheme
+      "author": int|null, // id пользователя-автора
+      "organization": int|null // id организации автора
+    },
+    ...
+  ]
 ```
 
 _В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
