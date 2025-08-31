@@ -40,6 +40,7 @@ HTTP 201 Created
   "saved": str, // ISO datetime
   "date": str, // YYYY-mm-dd, дата
   "time": str, // HH:MM, время
+  "duration_minutes": int, // продолжительность в минутах
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [ // упражнения
     {
@@ -72,6 +73,7 @@ HTTP 200 OK
     "saved": str, // ISO datetime
     "date": str, // dd.mm.YYYY, дата
     "time": str, // HH:MM, время
+    "duration_minutes": int, // продолжительность в минутах
     "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
     "activities": [ // упражнения
       {
@@ -110,6 +112,7 @@ HTTP 200 OK
   "saved": str, // ISO datetime
   "date": str, // YYYY-mm-dd, дата
   "time": str, // HH:MM, время
+  "duration_minutes": int, // продолжительность в минутах
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [ // упражнения
     {
