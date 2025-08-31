@@ -1,5 +1,3 @@
-# Расписание команд
-
 В этом модуле обрабатываются:
 - блоки расписания команд ("Команда" / Имя команды / "Расписание")
 - активности внутри блоков
@@ -7,8 +5,10 @@
 - дерево направленностей активностей
 - схемы активностей
 
-## Схема данных
+# Схема данных
 ![alt](https://github.com/National-Scouting-Association/docs/blob/main/images/team_schedule.svg)
+
+# Блоки занятий
 
 ## Создание блока занятий
 Блок занятий создаётся одним запросом, при этом одновременно создаются контейнер `Workout` и его содержимое - множество объектов упражнений `Activity`. 
@@ -125,7 +125,11 @@ HTTP 200 OK
 }
 ```
 
-# Изменение упражнений
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
+
+
+## Изменение упражнений
+
 ```javascript
 PATCH /api/team/<team_id>/schedule/activity/<activity_id>/
 {
@@ -148,3 +152,114 @@ HTTP 200 OK
   "target": int // id направленности ActivityTarget
 }
 ```
+
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
+
+
+# Профили, направленности и схемы упражнений
+
+## Создание профиля упражнения
+
+**Запрос**
+```javascript
+POST /api/team/<team_id>/schedule/activity_profile/
+{
+  "name": str, maxlen=200 // Название
+  "description": str, // Описание
+  "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+  "duration_minutes": int, // продолжительность в минутах
+  "primary_target": int, // id основной направленности ActivityTarget
+  "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+  "scheme": int|null // id схемы выполнения ActivityScheme
+}
+```
+
+**Ответ**
+```javascript
+HTTP 201 Created
+{
+  "id": int, 
+  "saved": str, // ISO datetime
+  "name": str, maxlen=200 // Название
+  "description": str, // Описание
+  "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+  "duration_minutes": int, // продолжительность в минутах
+  "primary_target": int, // id основной направленности ActivityTarget
+  "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+  "scheme": int|null, // id схемы выполнения ActivityScheme
+  "author": int|null, // id пользователя-автора
+  "organization": int|null // id организации автора
+}
+```
+
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
+
+## Поиск профиля упражнения
+
+**Запрос**
+
+Параметры запроса: 
+- `q` - поисковый запрос по имени
+- `activity_type` - тип активности, ОФП/Лёд
+
+```javascript
+GET /api/team/<team_id>/schedule/activity_profile/?q=&activity_type=
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+[
+  {
+    "id": int, 
+    "saved": str, // ISO datetime
+    "name": str, maxlen=200 // Название
+    "description": str, // Описание
+    "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+    "duration_minutes": int, // продолжительность в минутах
+    "primary_target": int, // id основной направленности ActivityTarget
+    "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+    "scheme": int|null, // id схемы выполнения ActivityScheme
+    "author": int|null, // id пользователя-автора
+    "organization": int|null // id организации автора
+  },
+  ...
+]
+```
+
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
+
+## Изменение профиля упражнения
+
+**Запрос**
+```javascript
+PATCH /api/team/<team_id>/schedule/activity_profile/<activity_profile_id>/
+{
+  "name": str, maxlen=200 // Название
+  "description": str, // Описание
+  "duration_minutes": int, // продолжительность в минутах
+  "primary_target": int, // id основной направленности ActivityTarget
+  "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+  "scheme": int|null // id схемы выполнения ActivityScheme
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+  "id": int, 
+  "saved": str, // ISO datetime
+  "name": str, maxlen=200 // Название
+  "description": str, // Описание
+  "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+  "duration_minutes": int, // продолжительность в минутах
+  "primary_target": int, // id основной направленности ActivityTarget
+  "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
+  "scheme": int|null, // id схемы выполнения ActivityScheme
+  "author": int|null, // id пользователя-автора
+  "organization": int|null // id организации автора
+}
+```
+
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
