@@ -256,10 +256,38 @@ HTTP 200 OK
   "duration_minutes": int, // продолжительность в минутах
   "primary_target": int, // id основной направленности ActivityTarget
   "secondary_targets": [int], // id дополнительных направленностей ActivityTarget
-  "scheme": int|null, // id схемы выполнения ActivityScheme
+  "scheme": int|null, // id схемы выполнения упражнения ActivityScheme - пока не реализовано
   "author": int|null, // id пользователя-автора
   "organization": int|null // id организации автора
 }
+```
+
+_В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
+
+## Получение списка направленностей 
+
+Направленности обеспечивают классификацию упражнений и могут создаваться, изменяться и удаляться только через интерфейс администратора. Рекомендуется кэшировать список направленностей локально, т.к. они не будут часто обновляться.
+
+```javascript
+GET /api/team/<team_id>/schedule/activity_target/
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+[
+  {
+    "id": int, 
+    "saved": str, // ISO datetime
+    "name": str, maxlen=200 // Название
+    "full_name": str, // Полное название, включая родителей
+    "description": str, // Описание
+    "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
+    "organization": int|null // id организации автора
+    "parent": int|null // id направленности-родителя
+  },
+  ...
+]
 ```
 
 _В url кодируется id команды team_id, но в этом запросе он игнорируется. Это сделано, чтобы все ссылки в пределах экрана имели общий префикс_
