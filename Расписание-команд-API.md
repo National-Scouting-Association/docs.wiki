@@ -18,7 +18,7 @@
 POST /api/team/<team_id>/schedule/
 {
   "date": str, // dd.mm.YYYY, дата
-  "time": str, // HH:MM, время
+  "time": str, // HH:MM:SS, время
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [ // упражнения
     {
@@ -39,7 +39,7 @@ HTTP 201 Created
   "id": int, 
   "saved": str, // ISO datetime
   "date": str, // YYYY-mm-dd, дата
-  "time": str, // HH:MM, время
+  "time", // HH:MM:SS, время
   "duration_minutes": int, // продолжительность в минутах
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [ // упражнения
@@ -72,7 +72,7 @@ HTTP 200 OK
     "id": int, 
     "saved": str, // ISO datetime
     "date": str, // dd.mm.YYYY, дата
-    "time": str, // HH:MM, время
+    "time": str, // HH:MM:SS, время
     "duration_minutes": int, // продолжительность в минутах
     "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
     "activities": [ // упражнения
@@ -98,7 +98,7 @@ HTTP 200 OK
 PATCH /api/team/<team_id>/schedule/workout/<workout_id>/
 {
   "date": str, // dd.mm.YYYY, дата
-  "time": str, // HH:MM, время
+  "time": str, // HH:MM:SS, время
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [int] // id упражнений
 }
@@ -111,7 +111,7 @@ HTTP 200 OK
   "id": int, 
   "saved": str, // ISO datetime
   "date": str, // YYYY-mm-dd, дата
-  "time": str, // HH:MM, время
+  "time": str, // HH:MM:SS, время
   "duration_minutes": int, // продолжительность в минутах
   "activity_type": ActivityType, // enum, 1 - ОФП, 2 - Лёд
   "activities": [ // упражнения
