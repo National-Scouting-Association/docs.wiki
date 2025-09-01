@@ -15,7 +15,7 @@
 
 **Запрос**
 ```javascript
-POST /api/team/<team_id>/schedule/
+POST /api/team/<team_id>/schedule/workout/
 {
   "date": str, // dd.mm.YYYY, дата
   "time": str, // HH:MM:SS, время
@@ -23,6 +23,7 @@ POST /api/team/<team_id>/schedule/
   "activities": [ // упражнения
     {
       "order": int, // порядок в контейнере
+      "name": str, maxlen=200 // Название, по умолчанию совпадает с названием профиля
       "duration_minutes": int, // продолжительность в минутах
       "activity_profile": int, // id профиля активности ActivityProfile
       "target": int // id направленности ActivityTarget
@@ -46,6 +47,7 @@ HTTP 201 Created
     {
       "id": int, 
       "saved": str, // ISO datetime
+      "name": str, maxlen=200 // Название, по умолчанию совпадает с названием профиля
       "order": int, // порядок в контейнере
       "duration_minutes": int, // продолжительность в минутах
       "activity_profile": int, // id профиля активности ActivityProfile
@@ -61,7 +63,7 @@ HTTP 201 Created
 
 **Запрос**
 ```javascript
-GET /api/team/<team_id>/schedule/?date=YYYY-mm-dd&days=7
+GET /api/team/<team_id>/schedule/workout/?date=YYYY-mm-dd&days=7
 ```
 
 **Ответ**
@@ -79,6 +81,7 @@ HTTP 200 OK
       {
         "id": int, 
         "saved": str, // ISO datetime
+        "name": str, maxlen=200 // Название, по умолчанию совпадает с названием профиля
         "order": int, // порядок в контейнере
         "duration_minutes": int, // продолжительность в минутах
         "activity_profile": int, // id профиля активности ActivityProfile
@@ -117,6 +120,7 @@ HTTP 200 OK
   "activities": [ // упражнения
     {
       "id": int, 
+      "name": str, maxlen=200 // Название, по умолчанию совпадает с названием профиля
       "saved": str, // ISO datetime
       "order": int, // порядок в контейнере
       "duration_minutes": int, // продолжительность в минутах
