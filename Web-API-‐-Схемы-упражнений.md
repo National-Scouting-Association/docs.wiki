@@ -65,6 +65,7 @@ POST /api/team/<team_id>/schedule/activity_scheme/
 
 **Ответ**
 ```javascript
+HTTP 200 OK
 {
   "id": Number,
   "saved": String, //ISO datetime, e.g. 2025-09-03T17:27:43.668253+03:00,
@@ -91,6 +92,7 @@ GET /api/team/<team_id>/schedule/activity_scheme/
 
 **Ответ**
 ```javascript
+HTTP 200 OK
 {
     "count": 1023,
     "next": "https://api.example.org/accounts/?limit=100&offset=500",
@@ -121,6 +123,7 @@ GET /api/team/<team_id>/schedule/activity_scheme/<id>/
 
 **Ответ**
 ```javascript
+HTTP 200 OK
 {
   "id": Number,
   "saved": String, //ISO datetime, e.g. 2025-09-03T17:27:43.668253+03:00,
@@ -151,6 +154,7 @@ PATCH /api/team/<team_id>/schedule/activity_scheme/<id>/
 
 **Ответ**
 ```javascript
+HTTP 200 OK
 {
   "id": Number,
   "saved": String, //ISO datetime, e.g. 2025-09-03T17:27:43.668253+03:00,
@@ -161,4 +165,17 @@ PATCH /api/team/<team_id>/schedule/activity_scheme/<id>/
   "author": Number, // id автора
   "organization": Number, // id организации автора
 }
+```
+
+# Удаление схемы 
+
+**Запрос**
+
+```javascript
+DELETE /api/team/<team_id>/schedule/activity_scheme/<id>/
+```
+
+**Ответ**
+```javascript
+HTTP 204 No Content
 ```
