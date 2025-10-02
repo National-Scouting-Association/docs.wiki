@@ -75,6 +75,7 @@ HTTP 200 OK
   "thumbnail": URL, 
   "author": Number, // id автора
   "organization": Number, // id организации автора
+  "read_only": Bool, // изменения запрещены этому пользователю, да/нет
 }
 ```
 
@@ -107,6 +108,7 @@ HTTP 200 OK
             "thumbnail": URL, 
             "author": Number, // id автора
             "organization": Number, // id организации автора
+            "read_only": Bool, // изменения запрещены этому пользователю, да/нет
         },
         ...
     ]
@@ -133,6 +135,7 @@ HTTP 200 OK
   "thumbnail": URL, 
   "author": Number, // id автора
   "organization": Number, // id организации автора
+  "read_only": Bool, // изменения запрещены этому пользователю, да/нет
 }
 ```
 
@@ -164,6 +167,7 @@ HTTP 200 OK
   "thumbnail": URL, 
   "author": Number, // id автора
   "organization": Number, // id организации автора
+  "read_only": Bool, // изменения запрещены этому пользователю, да/нет
 }
 ```
 
