@@ -49,7 +49,8 @@ API в этом разделе предназначены для автомат�
 [Пример в Postman](https://hockeyscout-pro-mobile.postman.co/workspace/HockeyScout-Pro-Mobile-Workspa~8d5d49cf-be25-4709-b69b-671340096091/request/36242720-608b889d-42db-4f13-93cc-a368e371b2fc?action=share&creator=36242720)
 
 ## Обновить существующую сборку
-``` PATCH /api/distrib/apk/<version>/
+``` 
+PATCH /api/distrib/apk/<version>/
 {
     "name": "HockeyScout Pro",
     "description": str,
@@ -62,7 +63,8 @@ API в этом разделе предназначены для автомат�
 [Пример в Postman](https://hockeyscout-pro-mobile.postman.co/workspace/HockeyScout-Pro-Mobile-Workspa~8d5d49cf-be25-4709-b69b-671340096091/request/36242720-778baa26-08cb-4a84-b965-9de7419fcb7e?action=share&creator=36242720)
 
 ## Изъять проблемную сборку
-``` PATCH /api/distrib/apk/<version>/
+``` 
+PATCH /api/distrib/apk/<version>/
 {
     "active": false
 }
@@ -71,7 +73,8 @@ API в этом разделе предназначены для автомат�
 [Пример в Postman](https://hockeyscout-pro-mobile.postman.co/workspace/HockeyScout-Pro-Mobile-Workspa~8d5d49cf-be25-4709-b69b-671340096091/request/36242720-13288246-7ec7-4799-a8de-0a88640be05f?action=share&creator=36242720)
 
 ## Восстановить сборку
-``` PATCH /api/distrib/apk/<version>/
+``` 
+PATCH /api/distrib/apk/<version>/
 {
     "active": true
 }
