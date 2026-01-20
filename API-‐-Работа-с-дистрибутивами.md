@@ -48,7 +48,7 @@ API в этом разделе предназначены для автомат�
 Ответ аналогичен GET-запросу.
 [Пример в Postman](https://hockeyscout-pro-mobile.postman.co/workspace/HockeyScout-Pro-Mobile-Workspa~8d5d49cf-be25-4709-b69b-671340096091/request/36242720-608b889d-42db-4f13-93cc-a368e371b2fc?action=share&creator=36242720)
 
-Curl:
+### Curl
 ```
 VERSION=`git describe --tags --abbrev=0`
 curl -X POST "https://hockeyscout.pro/api/distrib/apk/" -H "Accept: application/json" -H "Authorization: Token $AUTH_TOKEN" -F "version=$VERSION" -F "file=@app_release.apk"
