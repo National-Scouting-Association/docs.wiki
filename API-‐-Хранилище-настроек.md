@@ -94,4 +94,4 @@ HTTP204 No Content
 - `"Calendar.SelectedTeams": "[int]"` - список id команд, выбранных в качестве фильтров календаря, `[]` - Все
 - `"Calendar.SelectedLocations": "[str]"` - список локаций, выбранных в качестве фильтров календаря, `[]` - Все
 - `"Calendar.SelectedGroup": "[int]"` - список групп ФХР, выбранных в качестве фильтров календаря, (`0` - Все, `1` - Группа А, `2` - Группа Б, и т.д., до `5`)
-- `"Calendar.SelectedPlayerCategorу": "str"` - категория игроков, выбранная в качестве фильтров календаря одно из `("All", "NotViewed", "Priority", "Bookmarked")`
+- `"Calendar.SelectedPlayerCategory": "str"` - категория игроков, выбранная в качестве фильтров календаря одно из `("All", "NotViewed", "Priority", "Bookmarked")`
