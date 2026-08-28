@@ -75,8 +75,8 @@ class ItemStatus(IntEnum): # Текущий статус задачи или и�
     Approved = 2
 
 
-class EventStage(IntEnum): # Текущая стадия (статус) события
-    BeforeEvent = 0
+class EventStage(IntEnum): # Указание на этап события, либо текущая стадия события
+    BeforeEvent = 0 
     DuringEvent = 1
     AfterEvent = 2
 
