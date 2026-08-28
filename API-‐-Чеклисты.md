@@ -62,6 +62,31 @@
 
 # Работа с API
 
+## Enumeration
+
+В API используются следующие енамы:
+```python
+from enum import IntEnum
+
+class ItemStatus(IntEnum): # Текущий статус задачи или инцидента 
+    Failed = -1
+    Default = 0
+    Resolved = 1
+    Approved = 2
+
+
+class EventStage(IntEnum): # Текущая стадия (статус) события
+    BeforeEvent = 0
+    DuringEvent = 1
+    AfterEvent = 2
+
+
+class IncidentSeverity(IntEnum): # Серьёзность инцидента
+    Minor = 1
+    Critical = 2
+    Major = 3
+```
+
 ## События (Events)
 
 Основной способ перехода на экран события - из экрана игрового листа, через календарь. Для этого в существующий API по ссылкам `/api/mobile/matches/` и `/api/mobile/matches/<int:pk>/` добавлен read-only параметр `events`. Важно отметить, что модель организаций предусматривает возможность участия пользователя в более чем одной организации, поэтому `events` возвращает список событий по данному матчу. Интерфейс этого не предусматривает, и вероятность, что это понадобится, близка к нулю. Но в API такая возможность есть.
