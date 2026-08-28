@@ -59,3 +59,86 @@
 | Выборка | Всe | Всe | Всe* | Всe* | Всe* | Всe* | Всe* |
 
 `*` В пределах доступных задач
+
+# Работа с API
+
+## События (Events)
+
+Основной способ перехода на экран события - из экрана игрового листа, через календарь. Для этого в существующий API по ссылкам `/api/mobile/matches/` и `/api/mobile/matches/<int:pk>/` добавлен read-only параметр `events`. Важно отметить, что модель организаций предусматривает возможность участия пользователя в более чем одной организации, поэтому `events` возвращает список событий по данному матчу. Интерфейс этого не предусматривает, и вероятность, что это понадобится, близка к нулю. Но в API такая возможность есть.
+
+### Запрос
+```javascript
+GET /api/mobile/matches/<match_id>/
+```
+
+### Ответ
+```javascript
+{
+  ...
+  "events": [event_id],
+  ...
+}
+```
+
+По id события можно получить детали:
+
+### Запрос
+```javascript
+GET /api/events/<event_id>/
+```
+
+### Ответ
+```javascript
+    {
+      "id": int,
+      "organization": int, // fk на организацию
+      "match": int, // fk на игру
+      "location": str, 
+      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str, // HH:MM:SS
+      "name": str,
+      "description": str,
+      "attendance": int,
+      "revenue": decimal,
+      "read_only": bool,
+      "allow_delete": bool,
+      "stage": int // Текущий этап, см. enum EventStage
+    }
+```
+
+Также предусмотрен ListView событий - на случай, если мы решим делать отдельный календарь. 
+
+### Запрос
+- Доступен параметр запроса `?stage=past|current|future`, фильтрующий события по текущему этапу
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+```javascript
+GET /api/events/<event_id>/
+```
+
+### Ответ
+```javascript
+{
+  "count": int,
+  "next": url,
+  "previous": url,
+  "results": [
+    {
+      "id": int,
+      "organization": int, // fk на организацию
+      "match": int, // fk на игру
+      "location": str, 
+      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str, // HH:MM:SS
+      "name": str,
+      "description": str,
+      "attendance": int,
+      "revenue": decimal,
+      "read_only": bool,
+      "allow_delete": bool,
+      "stage": int // Текущий этап, см. enum EventStage
+    },
+    ...
+  ]
+}
+```
