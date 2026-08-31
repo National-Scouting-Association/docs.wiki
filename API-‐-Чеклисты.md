@@ -270,12 +270,12 @@ HTTP 204 NO CONTENT
   - `user` - id пользователя
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
 
-** Запрос **
+**Запрос**
 ```javascript
 GET /api/events/tasks/
 ```
 
-** Ответ **
+**Ответ**
 ```javascript
 HTTP 200 OK
 {
