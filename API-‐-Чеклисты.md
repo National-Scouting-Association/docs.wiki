@@ -361,7 +361,7 @@ HTTP 200 OK
 
 **Запрос**
 ```javascript
-PATCH /api/events/tasks/
+PATCH /api/events/tasks/<id>/
 {
       "position": int, // порядок в пределах события
       "name": str,
@@ -407,4 +407,156 @@ DELETE /api/events/tasks/<id>/
 **Ответ**
 ```
 HTTP 204 NO CONTENT
+```
+
+## Инциденты (Incident)
+
+### IncidentList
+
+- Используется для получения списка инцидентов
+- По умолчанию API возвращает вообще все инциденты, доступные для чтения текущему пользователю. Это не очень полезно, поэтому добавлена возможность фильтрации результата через параметры запроса: 
+  - `event` - id события, самый нужный нам параметр
+  - `stage` - этап события (int)
+  - `status` - статус инцидента (int)
+  - `department` - id отдела 
+  - `user` - id пользователя
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+**Запрос**
+```javascript
+GET /api/events/incidents/?event=<event_id>
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+  "count": int,
+  "next": url|null,
+  "previous": url|null,
+  "results": [
+    {
+      "id": int,
+      "organization": int, // fk на организацию
+      "incident_template": int|null, // fk на шаблон
+      "event": int, // fk на событие
+      "checklist_items": [int], // m2m на задачи 
+      "stage": EventStage,
+      "status": ItemStatus,
+      "severity": IncidentSeverity, // Серьёзность
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, 
+      "media": [], // m2m на прикреплённые файлы
+      "risks": [], // m2m на риски
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+    },
+  ]
+}
+```
+
+### IncidentCreate
+- Используется для создания новых инцидентов
+- Нельзя создать два инцидента с одним именем в пределах события - иначе вернётся HTTP 400 Bad request
+
+**Запрос**
+```javascript
+POST /api/events/tasks/
+{
+      "incident_template": int|null, // fk на шаблон
+      "event": int, // fk на событие
+      "stage": EventStage,
+      "severity": IncidentSeverity, // Серьёзность
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "checklist_items": [int], // m2m на задачи 
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, 
+      "media": [], // m2m на прикреплённые файлы
+      "risks": [], // m2m на риски
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "organization": int, // fk на организацию
+      "incident_template": int|null, // fk на шаблон
+      "event": int, // fk на событие
+      "checklist_items": [int], // m2m на задачи 
+      "stage": EventStage,
+      "status": ItemStatus,
+      "severity": IncidentSeverity, // Серьёзность
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, 
+      "media": [], // m2m на прикреплённые файлы
+      "risks": [], // m2m на риски
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+}
+```
+
+
+### IncidentUpdate
+- Можно обновлять существующие инциденты, если `read_only == false`. Все параметры опциональны.
+- НЕ ИСПОЛЬЗУЕТСЯ для:
+  - изменения исполнителя и отдела
+  - изменения статуса
+  - добавления комментариев, медиа
+
+
+**Запрос**
+```javascript
+PATCH /api/events/incidents/<id>/
+{
+      "stage": EventStage,
+      "severity": IncidentSeverity, // Серьёзность
+      "name": str,
+      "description": str,
+      "checklist_items": [int], // m2m на задачи 
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, 
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "organization": int, // fk на организацию
+      "incident_template": int|null, // fk на шаблон
+      "event": int, // fk на событие
+      "checklist_items": [int], // m2m на задачи 
+      "stage": EventStage,
+      "status": ItemStatus,
+      "severity": IncidentSeverity, // Серьёзность
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, 
+      "media": [], // m2m на прикреплённые файлы
+      "risks": [], // m2m на риски
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+}
 ```
