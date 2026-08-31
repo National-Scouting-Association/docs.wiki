@@ -584,6 +584,7 @@ GET /api/events/actions/
 
 **Ответ**
 ```javascript
+HTTP 200 OK
 {
   "count": int,
   "next": url|null,
@@ -601,16 +602,15 @@ GET /api/events/actions/
       "new_department": int|null, // Новый отдел
       "previous_user": int|null, // Предыдущий ответственный
       "new_user": int|null, // Новый ответственный
-      "comment": "", // Комментарий
+      "comment": str, // Комментарий
       "media": [int], // Медиа
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
+      "allow_delete": false // Разрешение на удаление
     },
     ...
   ]
 }
 ```
-
 
 ### UserActionCreate
 
@@ -625,3 +625,40 @@ GET /api/events/actions/
 - Все остальные параметры опциональны. При отправке запроса нужно отправить только параметр, соответствующий текущему действию пользователя, остальные можно заглушить в `null` или не отправлять совсем
 - Параметры с префиксом `previous_` заполняются на бэкенде и игронируются при чтении запроса
 
+**Запрос**
+```
+POST /api/events/actions/
+{
+      "id": int,
+      "event": int, // fk на событие
+      "checklist_item": int|null, // fk на задачу
+      "incident": int|null, // fk на инцидент
+      "new_status": int|null, // Новый статус
+      "new_department": int|null, // Новый отдел
+      "new_user": int|null, // Новый ответственный
+      "comment": str, // Комментарий
+      "media": [int], // Медиа
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "user": int, // fk на пользователя
+      "event": int, // fk на событие
+      "checklist_item": int|null, // fk на задачу
+      "incident": int|null, // fk на инцидент
+      "previous_status": int|null, // Предыдущий статус
+      "new_status": int|null, // Новый статус
+      "previous_department": int|null, // Предыдущий отдел
+      "new_department": int|null, // Новый отдел
+      "previous_user": int|null, // Предыдущий ответственный
+      "new_user": int|null, // Новый ответственный
+      "comment": str, // Комментарий
+      "media": [int], // Медиа
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": false // Разрешение на удаление
+}
+```
