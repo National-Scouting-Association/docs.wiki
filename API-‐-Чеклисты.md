@@ -88,17 +88,20 @@ class IncidentSeverity(IntEnum): # Серьёзность инцидента
 ```
 
 
-## События (Events)
+## События (Event)
+
+### MatchDetail
 
 Основной способ перехода на экран события - из экрана игрового листа, через календарь. Для этого в существующий API по ссылкам `/api/mobile/matches/` и `/api/mobile/matches/<int:pk>/` добавлен read-only параметр `events`. Важно отметить, что модель организаций предусматривает возможность участия пользователя в более чем одной организации, поэтому `events` возвращает список событий по данному матчу. Интерфейс этого не предусматривает, и вероятность, что это понадобится, близка к нулю. Но в API такая возможность есть.
 
-### Запрос
+**Запрос**
 ```javascript
 GET /api/mobile/matches/<match_id>/
 ```
 
-### Ответ
+**Ответ**
 ```javascript
+HTTP 200 OK
 {
   ...
   "events": [event_id],
@@ -106,16 +109,19 @@ GET /api/mobile/matches/<match_id>/
 }
 ```
 
+### EventDetail
+
 По id события можно получить детали:
 
-### Запрос
+**Запрос**
 ```javascript
 GET /api/events/<event_id>/
 ```
 
-### Ответ
+**Ответ**
 ```javascript
-    {
+HTTP 200 OK
+{
       "id": int,
       "organization": int, // fk на организацию
       "match": int|null, // fk на игру
@@ -137,12 +143,14 @@ GET /api/events/<event_id>/
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str
-    }
+}
 ```
 
-Также предусмотрен ListView событий - на случай, если мы решим делать отдельный календарь. 
+### EventList
 
-### Запрос
+Предусмотрен ListView событий - на случай, если мы решим делать отдельный календарь. 
+
+**Запрос**
 - Доступен параметр запроса `?stage=past|current|future`, фильтрующий события по текущему этапу
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
 
@@ -150,8 +158,9 @@ GET /api/events/<event_id>/
 GET /api/events/<event_id>/
 ```
 
-### Ответ
+**Ответ**
 ```javascript
+HTTP 200 OK
 {
   "count": int,
   "next": url,
@@ -170,8 +179,8 @@ GET /api/events/<event_id>/
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
-      "read_only": bool, 
-      "allow_delete": bool,
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool, // Разрешение на удаление события
       "stage": int, // Текущий этап, см. enum EventStage
       "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
@@ -183,4 +192,67 @@ GET /api/events/<event_id>/
     ...
   ]
 }
+```
+
+### EventUpdate
+
+Можно обновлять существующие события, если `read_only == false`. Все параметры опциональны.
+
+***Запрос***
+```javascript
+PATCH /api/events/<event_id>/
+    {
+      "match": int|null, // fk на игру
+      "name": str, // Название события
+      "name_en": str, // Название на английском
+      "location": str, // Место проведения
+      "location_en": str,
+      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str, // HH:MM:SS
+      "description": str,
+      "attendance": int|null,
+      "revenue": decimal|null,
+    }
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "organization": int, // fk на организацию
+      "match": int|null, // fk на игру
+      "name": str, // Название события
+      "name_en": str, // Название на английском
+      "location": str, // Место проведения
+      "location_en": str,
+      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str, // HH:MM:SS
+      "description": str,
+      "attendance": int|null,
+      "revenue": decimal|null,
+      "read_only": bool, 
+      "allow_delete": bool,
+      "stage": int, // Текущий этап, см. enum EventStage
+      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "host_team_name_en": str,
+      "host_team_logo": url,
+      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name_en": str,
+      "guest_team_logo": str
+}
+```
+
+### EventDestroy
+
+Можно удалять существующие события, если `allow_delete == true`. 
+
+***Запрос***
+```
+DELETE /api/events/<event_id>/
+```
+
+***Ответ***
+```
+HTTP 204 NO CONTENT
 ```
