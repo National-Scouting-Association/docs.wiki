@@ -115,7 +115,7 @@ HTTP 200 OK
 
 **Запрос**
 ```javascript
-GET /api/events/<event_id>/
+GET /api/events/<event_id>/// Разрешение на редактирование (обратный флаг)
 ```
 
 **Ответ**
@@ -262,8 +262,8 @@ HTTP 204 NO CONTENT
 ### ChecklistItemList
 
 - Используется для получения списка задач
-- Доступны параметры запроса: 
-  - `event` - id события
+- По умолчанию API возвращает вообще все задачи, доступные для чтения текущему пользователю. Это не очень полезно, поэтому добавлена возможность фильтрации результата через параметры запроса: 
+  - `event` - id события, самый нужный нам параметр
   - `stage` - этап события (int)
   - `status` - статус задачи (int)
   - `department` - id отдела 
@@ -272,7 +272,7 @@ HTTP 204 NO CONTENT
 
 **Запрос**
 ```javascript
-GET /api/events/tasks/
+GET /api/events/tasks/?event=<event_id>
 ```
 
 **Ответ**
@@ -290,7 +290,7 @@ HTTP 200 OK
       "event": int, // fk на событие
       "stage": EventStage,
       "position": int, // порядок в пределах события
-      "status": EventStatus,
+      "status": ItemStatus,
       "name": str,
       "description": str,
       "department": int, // fk на отдел
@@ -303,4 +303,108 @@ HTTP 200 OK
     },
   ]
 }
+```
+
+### ChecklistItemCreate
+- Используется для создания новых задач
+
+**Запрос**
+```javascript
+POST /api/events/tasks/
+{
+      "checklist_item_template": int|null, // fk на шаблон задачи
+      "event": int, // fk на событие
+      "stage": EventStage,
+      "position": int, // порядок в пределах события
+      "status": ItemStatus,
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
+      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "organization": int, // fk на организацию
+      "checklist_item_template": int|null, // fk на шаблон задачи
+      "event": int, // fk на событие
+      "stage": EventStage,
+      "position": int, // порядок в пределах события
+      "status": ItemStatus,
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
+      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+}
+```
+
+
+### ChecklistItemUpdate
+- Используется для редактинования задач
+- НЕ ИСПОЛЬЗУЕТСЯ для:
+  - изменения исполнителя и отдела
+  - изменения статуса задачи
+  - добавления комментариев, медиа
+
+
+**Запрос**
+```javascript
+PATCH /api/events/tasks/
+{
+      "position": int, // порядок в пределах события
+      "name": str,
+      "description": str,
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
+      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+}
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+      "id": int,
+      "organization": int, // fk на организацию
+      "checklist_item_template": int|null, // fk на шаблон задачи
+      "event": int, // fk на событие
+      "stage": EventStage,
+      "position": int, // порядок в пределах события
+      "status": ItemStatus,
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
+      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+}
+```
+
+### ChecklistItemDestroy
+
+Можно удалять существующие задачи, если `allow_delete == true`. 
+
+**Запрос**
+```
+DELETE /api/events/tasks/<id>/
+```
+
+**Ответ**
+```
+HTTP 204 NO CONTENT
 ```
