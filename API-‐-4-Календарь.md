@@ -459,3 +459,284 @@ HTTP 200 OK
 - Если всё хорошо - то же, что и выше при запросе `GET /api/mobile/matches/<id>/report/`
 - Если доклад уже опубликован - `HTTP 400 Bad Request`
 - После публикации запрос `PATCH /api/mobile/matches/<id>/report/` будет возвращать `HTTP 400 Bad Request`
+
+
+# Season List
+
+- Используется для получения информации о нескольких сезонах сразу
+- Лига [кодируется числом](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/general.md#enumerations).
+- Тип сезона (например, плей-офф) [кодируется числом](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/general.md#enumerations).
+- Поддерживаются параметры запроса:
+  - `league`
+  - `year`
+  - `season_type`
+  - `season_id`
+  - `limit`
+  - `offset`
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+    
+## GET /api/mobile/seasons/[?league=&year=&season_type=&season_id=]
+Формат ответа:
+```javascript
+{
+    "count": int,
+    "next": url,
+    "previous": url,
+    'results': [
+      {
+          'id': int,
+          'season_id': int, // id сезона в системе КХЛ
+          'league': int, // Лига
+          'name': str, // Название
+          'name_en': str, // Название (англ.)
+          'year': str, // Год (для плей-офф - год начала предыдущего регулярного сезона)
+          'season_type': str, // Тип сезона
+      },
+        ...
+    ]
+}
+```
+
+
+# Season Detail
+
+- Используется для получения информации о сезоне
+
+## GET /api/mobile/seasons/\<id\>/
+Формат ответа:
+```javascript
+{
+    'id': int,
+    'season_id': int, // id сезона в системе КХЛ
+    'league': int, // Лига
+    'name': str, // Название
+    'name_en': str, // Название (англ.)
+    'year': str, // Год (для плей-офф - год начала предыдущего регулярного сезона)
+    'season_type': str, // Тип сезона
+}
+```
+
+# Team Detail
+
+- Используется для получения информации о команде
+
+## GET /api/mobile/teams/\<id\>/
+Формат ответа:
+```javascript
+{
+    'id': int, 
+    'league': int, // Лига
+    'name': str, // Название
+    'name_en': str, // Название (англ.)
+    'location': str, // Локация
+    'location_en': str, // Локация (англ.)
+    'logo': str, // Логотип
+}
+```
+
+# Team List
+
+- Используется для получения информации о нескольких командах сразу
+- Лига [кодируется числом](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/general.md#enumerations).
+- Поддерживаются параметры запроса:
+  - `league`- вывести только команды определённой лиги
+  - `limit`
+  - `offset`
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+  
+## GET /api/mobile/teams/[?league=]
+Формат ответа:
+```javascript
+{
+    "count": int,
+    "next": url,
+    "previous": url,
+    'results': [
+        {
+            'id': int, 
+            'league': int, // Лига
+            'name': str, // Название
+            'name_en': str, // Название (англ.)
+            'location': str, // Локация
+            'location_en': str, // Локация (англ.)
+            'logo': str, // Логотип
+        },
+        ...
+    ]
+}
+```
+
+# Доклады по игрокам 
+
+## Общая информация
+
+- Набор эндпоинтов, отвечающих за создание, просмотр, изменение, удаление, публикацию **докладов**.
+- Бизнес-логика описана [здесь](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md)
+- Данные хранятся в 4 таблицах в зависимости от роли игрока и статуса (черновик/опубликованный доклад)
+- В базе данных наложен `UNIQUE` на поля `[user, player, match]`. Т.е. у **пользователя** по **игроку** на **матче** может быть только один доклад.
+- В базе данных наложен запрет на повторную публикацию черновиков докладов.
+
+## GET /api/mobile/matches/\<match_id\>/marks/
+- Возвращает все доклады, сделанные в матче с id `match_id`
+- Использует [пагинацию](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/general.md#%D0%BF%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D1%8F)
+
+### Формат ответа
+```javascript
+{
+    "count": int,
+    "next": url,
+    "previous": url,
+    "results": [
+        {
+            "url": url, // Ссылка на доклад
+            "author": str, // Имя автора
+            "player": int, // id игрока
+            "match": int, // id матча 
+            "you_are_the_author": bool, // Текущий пользователь == автор?
+            "opponent_club": str, // Название клуба-оппонента
+            "score_for_the_game": int, // Оценка за игру, A | B | C | D , исп. Enum GameScore
+            "potential": int, // Потенциал, 0...10
+            "overall": str, // Общая оценка, "0.0" ... "10.0"
+            "date": str, // Дата игры, ISO
+            "comment": str, // Заметка
+            "saved": str, // Дата-время сохранения, ISO  
+            "published": str|null, // Дата-время публикации, ISO  
+        },
+        ...
+    ]
+}
+```
+
+## GET /api/mobile/fieldplayermark/\<id\>/ 
+## GET /api/mobile/goalkeepermark/\<id\>/
+## GET /api/mobile/fieldplayercommit/\<id\>/ 
+## GET /api/mobile/goalkeepercommit/\<id\>/
+- Возвращает доклад по id
+- Ссылки брать из ответов на запросы из [Игрового листа](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/marks.md#get-apimobilematchesmatchidmarks) и [Профиля игрока](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/api/player_detail.md#get-apimobileplayersidmarks)
+
+### Формат ответа
+```javascript
+{
+  "url": url, // Ссылка на доклад
+  "match": int, // id матча
+  "player": int, // id игрока
+  "author": str, // имя автора
+  "created": str, // Дата-время создания, ISO  
+  "saved": str, // Дата-время сохранения, ISO  
+  "published": str|null, // Дата-время публикации, ISO. Если null - доклад является черновиком.  
+  "comment": str, // Текстовый доклад/заметка
+  "date": str, // Дата игры, ISO
+  "opponent_club": str, // Название клуба оппонетов
+  "video_url": url, // Ссылка на видео
+
+  "score_for_the_game": int, // Оценка за игру, A | B | C | D , исп. Enum GameScore
+  "potential": int, // Потенциал, 0...10
+  "overall": str, // Общая оценка, "0.0" ... "10.0"
+
+  // Далее параметры для полевых игроков (fieldplayer)
+  "skating": int,
+  "quickness": int,
+  "top_speed": int,
+  ...
+
+  // ИЛИ для вратарей (goalkeeper)
+  "skating": int,
+  "tools": int,
+  "catching_glove": int,
+  ...
+}
+```
+Полный набор параметров - в таблицах [для полевых игроков ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%BD%D0%B0%D0%BF%D0%B0%D0%B4%D0%B0%D1%8E%D1%89%D0%B8%D1%85-%D0%B8-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2) и [для вратарей ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%B2%D1%80%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B9)
+
+## POST /api/mobile/fieldplayermark/
+## POST /api/mobile/goalkeepermark/
+- Создаёт черновик доклада
+- Возвращает созданный черновик как в аналогичном GET-запросе
+
+### Формат запроса
+```javascript
+{
+  "match": int, // id матча
+  "player": int, // id игрока
+  "comment": str, // Текстовый доклад/заметка
+  "date": str, // Дата игры, ISO
+  "opponent_club": str, // Название клуба оппонетов
+  "video_url": url, // Ссылка на видео
+
+  "score_for_the_game": int, // Оценка за игру, A | B | C | D , исп. Enum GameScore
+  "potential": int, // Потенциал, 0...10
+
+  // Далее параметры для полевых игроков (fieldplayer)
+  "skating": int,
+  "quickness": int,
+  "top_speed": int,
+  ...
+
+  // ИЛИ для вратарей (goalkeeper)
+  "skating": int,
+  "tools": int,
+  "catching_glove": int,
+  ...
+}
+```
+Полный набор параметров - в таблицах [для полевых игроков ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%BD%D0%B0%D0%BF%D0%B0%D0%B4%D0%B0%D1%8E%D1%89%D0%B8%D1%85-%D0%B8-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2) и [для вратарей ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%B2%D1%80%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B9)
+
+## PATCH /api/mobile/fieldplayermark/\<id\>/ 
+## PATCH /api/mobile/goalkeepermark/\<id\>/ 
+- Редактирует черновик доклада
+- Все поля опциональны (например, `{'skating': 5}` - валидный запрос)
+- Read-only поля: `url`, `author`, `created`, `saved`, `published`, `player`, `match`, `date`, `opponent_club`, `overall`.
+- Возвращает отредактированный черновик как в аналогичном GET-запросе
+- Можно редактировать только собственные доклады и доклады подчинённых
+
+### Формат запроса
+```javascript
+{
+  "comment": str, // Текстовый доклад/заметка
+  "video_url": url, // Ссылка на видео
+  "score_for_the_game": int, // Оценка за игру, A | B | C | D , исп. Enum GameScore
+  "potential": int, // Потенциал, 0...10
+
+  // Параметры для полевых игроков (fieldplayer)
+  "skating": int,
+  "quickness": int,
+  "top_speed": int,
+  ...
+
+  // ИЛИ для вратарей (goalkeeper)
+  "skating": int,
+  "tools": int,
+  "catching_glove": int,
+  ...
+}
+```
+Полный набор параметров - в таблицах [для полевых игроков ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%BD%D0%B0%D0%BF%D0%B0%D0%B4%D0%B0%D1%8E%D1%89%D0%B8%D1%85-%D0%B8-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2) и [для вратарей ](https://github.com/National-Scouting-Association/scouting-mobile/blob/main/docs/marks.md#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B4%D0%BB%D1%8F-%D0%B2%D1%80%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B9)
+
+## DELETE /api/mobile/fieldplayermark/\<id\>/ 
+## DELETE /api/mobile/goalkeepermark/\<id\>/ 
+- Удаляет черновик доклада
+- Возвращает `HTTP 204 NO CONTENT`
+- Можно удалять только собственные доклады и доклады подчинённых
+
+## POST /api/mobile/fieldplayermark/\<id\>/publish/
+## POST /api/mobile/goalkeepermark/\<id\>/publish/
+- Создаёт окончательную (опубликованную) версию доклада
+- Возвращает опубликованный доклад аналогично запросам **GET /api/mobile/fieldplayercommit/\<id\>/**
+и **GET /api/mobile/goalkeepercommit/\<id\>/**
+- Можно публиковать только собственные доклады
+
+# Обновление от 21.10.2025 - API router
+
+Для упрощения работы с API оценок добавлен роутер, автоматически перенаправляющий запросы на нужные эндпоинты, пользуясь тремя параметрами - `player_id`, `match_id`, `user_id` (последний определяется по токену авторизации). Амплуа игрока, статус и url доклада определяются автоматически. Поддерживаются только методы `GET` для получения информации и `PATCH` для её обновления. URL общий.
+
+## GET   /api/mobile/playermark/match/<match_id>/player/<player_id>/
+- Находит доклад текущего пользователя на указанном матче по указанному игроку.
+- Если такого доклада нет - возвращает `HTTP 204 NO CONTENT`
+- Если доклад есть в черновиках - возвращает черновик, как если бы он был запрошен по [ссылке](#get-apimobilefieldplayermarkid)
+- Если доклад опубликован - возвращает доклад, как если бы он был запрошен по [ссылке](#get-apimobilefieldplayermarkid)
+
+## PATCH /api/mobile/playermark/match/<match_id>/player/<player_id>/
+- Обновляет доклад текущего пользователя на указанном матче по указанному игроку.
+- Если такого доклада нет - предварительно создаёт его, после чего возвращает черновик, как если бы он был изменён по [ссылке](#patch-apimobilefieldplayermarkid)
+- Если доклад уже опубликован - возвращает `HTTP 409 CONFLICT` с текстом "Невозможно изменить уже опубликованный доклад"
+- Если доклад есть в черновиках - возвращает черновик, как если бы он был изменён по [ссылке](#patch-apimobilefieldplayermarkid)
