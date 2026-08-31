@@ -662,3 +662,58 @@ HTTP 200 OK
       "allow_delete": false // Разрешение на удаление
 }
 ```
+
+## Медиафайлы (Media)
+
+### Получение ссылки
+
+Клиент запрашивает у сервера одноразовую ссылку для загрузки видеозаписи на S3:
+```
+GET /api/events/media/presigned_url/?extension=png
+```
+
+Здесь `extension` - расширение имени файла.
+
+При этом сервер запрашивает у облака одноразовую ссылку через механизм [Presigned URL](https://yandex.cloud/en-ru/docs/storage/concepts/pre-signed-urls) и возвращает клиенту ответ вида:
+```json
+{
+    "url": "https://storage.yandexcloud.net/hockeyscoutpro-video",
+    "fields": {
+        "key": "video/0123456789abcefg.webm",
+        "x-amz-algorithm": "AWS4-HMAC-SHA256",
+        "x-amz-credential": "YCAJE98uTrKJwAtqw********/20250516/ru-central1/s3/aws4_request",
+        "x-amz-date": "20250516T145901Z",
+        "policy": "eyJleHBpcmF0aW9uIjogIjIwMjUtMDUtMTZUMTU6NTk6MDFaIiwgImNvbmRpdGlvbnMiOiBbWyJjb250ZW50LWxlbmd0aC1yYW5nZSIsIDEsIDUyNDI4ODBdLCB7ImJ1Y2tldCI6ICJhbHRhcmFza2luLXRlc3Rlci1idWNrZXQifSwgeyJrZXkiOiAiZmlsZS50eHQifSwgeyJ4LWFtei1hbGdvcml0aG0iOiAiQVdTNC1ITUFDLVNIQTI1NiJ9LCB7IngtYW16LWNyZWRlbnRpYWwiOiAiWUNBSkU5OHVUcktKd0F0cXdySEpYTmg1TC8yMDI1MDUxNi9ydS1jZW50cmFsMS9zMy9hd3M0X3JlcXVlc3QifSwgeyJ4LWFtei1kYXRlIjogIjIwMjUwNTE2VDE0NTkw********",
+        "x-amz-signature": "c2e1783095d20d89a7683fc582527740541de16156569d9950cfb1b7********"
+    }
+}
+```
+
+### Использование ссылки
+
+Клиент может использовать полученную ссылку, чтобы загрузить видео на S3. Для этого нужно отправить запрос:
+
+```javascript
+POST https://storage.yandexcloud.net/hockeyscoutpro-video/
+Content-Type: multipart/form-data
+User-Agent: AndroidApp
+```
+
+К запросу должны быть прикреплены значения полей `key`, `X-Amz-Algorithm`, `X-Amz-Credential`, `X-Amz-Date`, `policy`, `X-Amz-Signature` из полученного ответа типом содержимого `multipart/form-data`. Само видео отправляется в поле `file`.
+
+Если всё хорошо, в ответ придёт `HTTP204 No Content`
+
+Установлены следующие ограничения:
+
+- Время жизни ссылки 24 часа 
+- Максимальный размер тела 50 Мб
+
+### Регистрация результата
+
+В случае успешной загрузки клиент регистрирует загруженный файл на сервере.
+
+**Запрос**
+
+```javascript
+
+```
