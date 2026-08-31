@@ -134,8 +134,8 @@ HTTP 200 OK
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
-      "read_only": bool, 
-      "allow_delete": bool,
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool, // Разрешение на удаление
       "stage": int, // Текущий этап, см. enum EventStage
       "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
@@ -180,7 +180,7 @@ HTTP 200 OK
       "attendance": int|null,
       "revenue": decimal|null,
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool, // Разрешение на удаление события
+      "allow_delete": bool, // Разрешение на удаление
       "stage": int, // Текущий этап, см. enum EventStage
       "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
@@ -255,4 +255,52 @@ DELETE /api/events/<event_id>/
 **Ответ**
 ```
 HTTP 204 NO CONTENT
+```
+
+## Задачи (ChecklistItem)
+
+### ChecklistItemList
+
+- Используется для получения списка задач
+- Доступны параметры запроса: 
+  - `event` - id события
+  - `stage` - этап события (int)
+  - `status` - статус задачи (int)
+  - `department` - id отдела 
+  - `user` - id пользователя
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+** Запрос **
+```javascript
+GET /api/events/tasks/
+```
+
+** Ответ **
+```javascript
+HTTP 200 OK
+{
+  "count": int,
+  "next": url|null,
+  "previous": url|null,
+  "results": [
+    {
+      "id": int,
+      "organization": int, // fk на организацию
+      "checklist_item_template": int|null, // fk на шаблон задачи
+      "event": int, // fk на событие
+      "stage": EventStage,
+      "position": int, // порядок в пределах события
+      "status": EventStatus,
+      "name": str,
+      "description": str,
+      "department": int, // fk на отдел
+      "user": int, // fk на ответственного
+      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
+      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool, // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool // Разрешение на удаление
+    },
+  ]
+}
 ```
