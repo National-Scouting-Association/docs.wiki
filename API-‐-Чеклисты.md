@@ -87,6 +87,7 @@ class IncidentSeverity(IntEnum): # Серьёзность инцидента
     Major = 3
 ```
 
+
 ## События (Events)
 
 Основной способ перехода на экран события - из экрана игрового листа, через календарь. Для этого в существующий API по ссылкам `/api/mobile/matches/` и `/api/mobile/matches/<int:pk>/` добавлен read-only параметр `events`. Важно отметить, что модель организаций предусматривает возможность участия пользователя в более чем одной организации, поэтому `events` возвращает список событий по данному матчу. Интерфейс этого не предусматривает, и вероятность, что это понадобится, близка к нулю. Но в API такая возможность есть.
@@ -117,17 +118,25 @@ GET /api/events/<event_id>/
     {
       "id": int,
       "organization": int, // fk на организацию
-      "match": int, // fk на игру
-      "location": str, 
+      "match": int|null, // fk на игру
+      "name": str, // Название события
+      "name_en": str, // Название на английском
+      "location": str, // Место проведения
+      "location_en": str,
       "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
       "utc_offset": str, // HH:MM:SS
-      "name": str,
       "description": str,
-      "attendance": int,
-      "revenue": decimal,
-      "read_only": bool,
+      "attendance": int|null,
+      "revenue": decimal|null,
+      "read_only": bool, 
       "allow_delete": bool,
-      "stage": int // Текущий этап, см. enum EventStage
+      "stage": int, // Текущий этап, см. enum EventStage
+      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "host_team_name_en": str,
+      "host_team_logo": url,
+      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name_en": str,
+      "guest_team_logo": str
     }
 ```
 
@@ -151,17 +160,25 @@ GET /api/events/<event_id>/
     {
       "id": int,
       "organization": int, // fk на организацию
-      "match": int, // fk на игру
-      "location": str, 
+      "match": int|null, // fk на игру
+      "name": str, // Название события
+      "name_en": str, // Название на английском
+      "location": str, // Место проведения
+      "location_en": str,
       "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
       "utc_offset": str, // HH:MM:SS
-      "name": str,
       "description": str,
-      "attendance": int,
-      "revenue": decimal,
-      "read_only": bool,
+      "attendance": int|null,
+      "revenue": decimal|null,
+      "read_only": bool, 
       "allow_delete": bool,
-      "stage": int // Текущий этап, см. enum EventStage
+      "stage": int, // Текущий этап, см. enum EventStage
+      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "host_team_name_en": str,
+      "host_team_logo": url,
+      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name_en": str,
+      "guest_team_logo": str
     },
     ...
   ]
