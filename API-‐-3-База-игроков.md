@@ -549,3 +549,147 @@
 - `HTTP 202 ACCEPTED`, если всё хорошо
 - `HTTP 401 UNAUTHORIZED`, если не был отправлен токен авторизации
 - `HTTP 400 BAD REQUEST`, если запрос составлен неправильно
+
+# Player Stats
+
+- Используется для получения статистики игрока
+- Поддерживаются параметры запроса:
+  - `league`- вывести только статистику по определённой лиге
+  - `limit`
+  - `offset`
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+- Статистика собирается с нескольких источников и приводится к общему виду. Многие параметры могут отсутствовать (null), это нормально.
+
+## GET /api/mobile/players/\<id\>/stats/?league=
+Формат ответа:
+```javascript
+    "count": int,
+    "next": url,
+    "previous": url,
+    "results": [
+        {
+            "league": int, // Лига
+            "season": int, // id сезона
+            "tournament_name": str|null, // Название турнира
+            "goalkeeper": bool, // Является ли игрок вратарём - от этого зависит, какие поля показывать.
+            "games": int|null, // И, игры
+            "wins": int|null, // В, выигранные игры
+            "losses": int|null, // П, проигранные игры
+            "goals": int|null, // Ш, заброшенные шайбы
+            "assists": int|null, // А, передачи
+            "points": int|null, // О, очки
+            "plusminus": int|null, // +/-
+            "plus": int|null, // +
+            "minus": int|null, // -
+            "penalty": int|null, // Штр, штрафное время
+            "equality_goals": int|null, // ШР, шайбы в равенстве
+            "power_play_goals": int|null, // ШБ, шайбы в большинстве
+            "shorthanded_goals": int|null, // ШМ, шайбы в меньшинстве
+            "overtime_goals": int|null, // ШО, шайбы в овертайме
+            "game_winning_goals": int|null, // ШП, победные шайбы
+            "shootout_deciding_shots": int|null, // РБ, решайющие буллиты
+            "shots_on_goal": int|null, // БВ, броски по воротам
+            "shots_on_goal_percentage": decimal str|null, // %БВ, процент реализованных бросков
+            "avg_shots_per_game": decimal str|null, // БВ/И, бросков по воротам за игру
+            "face_offs": int|null, // Вбр, выбрасывания
+            "face_offs_won": int|null, // ВВбр, выигранные выбрасывания
+            "face_offs_won_percentage": decimal str|null, // %Вбр, процент выигранных вбрасываний
+            "avg_shifts_per_game": decimal str|null, // См/И, смен за игру
+            "hits": int|null, // СПр, силовые приемы
+            "blocked_shots": int|null, // БлБ, блокированные броски
+            "foul_against": int|null, // ФоП, фоллы против игрока
+            "takeaway": int|null, // ОТБ, отборы шайбы
+            "shootouts": int|null, // ИБ, игры с буллитными сериями
+            "goals_allowed": int|null, // ПШ, пропущено шайб
+            "saves": int|null, // ОБ, отраженные броски
+            "saves_percentage": decimal str|null, // %ОБ, процент отраженных бросков
+            "goal_against_avg": decimal str|null, // КН, коэффициент надежности вратаря
+            "shutouts": int|null,  // И"0", сухие игры
+            "time_to_score": "MMMM:SS"|null, // ВННО, время на набор очка
+            "time_on_ice": "MMMM:SS"|null, // ВП, время на площадке
+            "avg_time_on_ice": "MMMM:SS"|null, // ВП/И, время на площадке за игру
+            "goalkeeper_load": decimal str|null, // %Н, нагрузка на вратаря
+            "team_goals_all": int|null, // ГК, голы команды
+            "team_goals_scored": decimal str|null, // %ПДК, полезность для команды
+        },
+        ...
+    ]
+}
+```
+
+## Отображение в интерфейсе
+### Статистика вратарей МХЛ, НМХЛ, КХЛ, ВХЛ, AHL, NHL
+
+Колонки: 
+```
+[
+    "season", // {season.year}/{season.year + 1} {season.name}
+    "games",
+    "wins",
+    "losses",
+    "shootouts",
+    "shots_on_goal",
+    "goals_allowed",
+    "saves",
+    "saves_percentage",
+    "goal_against_avg",
+    "goals",
+    "assists",
+    "shutouts",
+    "penalty",
+    "time_on_ice",
+    "goalkeeper_load",
+]
+```
+![image](https://github.com/National-Scouting-Association/scouting-mobile/assets/92844006/b5bef852-ea8e-4bb8-93bd-53e7845af0d0)
+
+### Статистика нападающих и защитников МХЛ, НМХЛ, КХЛ, ВХЛ, AHL, NHL
+
+Колонки: 
+```
+[
+    "season", // {season.year}/{season.year + 1} {season.name}
+    "games",
+    "goals",
+    "assists",
+    "points",
+    "plusminus",
+    "penalty",
+    "shots_on_goal",
+    "avg_shots_per_game",
+    "face_offs",
+    "face_offs_won_percentage",
+    "avg_time_on_ice",
+    "hits",
+    "blocked_shots",
+    "time_to_score",
+    "team_goals_scored",
+]
+```
+![image](https://github.com/National-Scouting-Association/scouting-mobile/assets/92844006/446af495-368a-406f-9ca5-51c882f8a95b)
+
+### Статистика детей/юношей ДЮС ФХР
+
+ДЮС ФХР не публикует отдельной статистики по вратарям. Сам набор параметров тоже отличается - здесь нет регулярных чемпионатов и плей-офф, статистика приводится по турнирам.
+
+Колонки: 
+```
+[
+    "season", // {season.year}/{season.year + 1} {season.name}
+    "tournament_name",
+    "games",
+    "goals",
+    "assists",
+    "points",
+    "plus",
+    "minus",
+    "plusminus",
+    "penalty",
+    "goals_per_game",
+    "points_per_game",
+    "penalty_per_game",
+]
+```
+![image](https://github.com/National-Scouting-Association/scouting-mobile/assets/92844006/ee5ffdd7-7af2-40c4-a5f5-c92b9e54e9dc)
+
+
