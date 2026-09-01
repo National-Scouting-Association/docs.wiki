@@ -160,14 +160,16 @@ GET /api/events/<event_id>/departments/?stage=
 ```javascript
 [
   {
-    "id": int, // id отдела
-    "name": str, // Название отдела
-    "department_head": str, // ФИО начальника
-    "incidents_active": int, // Сколько инцидентов сейчас активно
-    "risk_costs": decimal, // Сумма рисков
-    "progress_percent": int, // Прогресс в процентах
+    "id": int,                       // id отдела
+    "name": str,                     // Название отдела
+    "department_head": str,          // ФИО начальника
+    "incidents_active": int,         // Сколько инцидентов сейчас активно
+    "risk_costs": decimal,           // Сумма рисков
+    "progress_percent": int,         // Прогресс выполнения в процентах
+    "checklist_items_resolved": int, // Задач выполнено 
     "checklist_items_approved": int, // Задач принято
-    "checklist_items_total": int // Задач всего
+    "checklist_items_total": int,    // Задач всего
+    "checklist_approved": bool       // Принят ли этап (или все этапы, если stage не указан)
   },
   ...
 ]
