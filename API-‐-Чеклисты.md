@@ -140,10 +140,39 @@ HTTP 200 OK
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incident_active": int, // Сколько инцидентов сейчас активно
+      "incidents_active": int, // Сколько инцидентов сейчас активно
       "risk_costs": decimal // Сумма рисков
 }
 ```
+
+
+### Event Departments
+- Возвращает текущее состояние задач, агрегированное по отделам
+- Предназначено для отрисовки начального экрана руководителя 
+
+**Запрос**
+```
+GET /api/events/<event_id>/departments/
+```
+
+**Ответ**
+```javascript
+[
+  {
+    "id": int, // id отдела
+    "name": str, // Название отдела
+    "department_head": str, // ФИО начальника
+    "incidents_active": int, // Сколько инцидентов сейчас активно
+    "risk_costs": decimal, // Сумма рисков
+    "progress_percent": int, // Прогресс в процентах
+    "checklist_items_approved": int, // Задач принято
+    "checklist_items_total": int // Задач всего
+  },
+  ...
+]
+
+```
+
 
 ### EventList
 
@@ -187,7 +216,7 @@ HTTP 200 OK
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incident_active": int, // Сколько инцидентов сейчас активно
+      "incidents_active": int, // Сколько инцидентов сейчас активно
       "risk_costs": decimal // Сумма рисков
     },
     ...
@@ -241,7 +270,7 @@ HTTP 200 OK
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incident_active": int, // Сколько инцидентов сейчас активно
+      "incidents_active": int, // Сколько инцидентов сейчас активно
       "risk_costs": decimal // Сумма рисков
 }
 ```
