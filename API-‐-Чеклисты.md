@@ -334,7 +334,18 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
@@ -348,6 +359,7 @@ HTTP 200 OK
 
 ### ChecklistItemCreate
 - Используется для создания новых задач
+- При создании вместе с загрузкой файлов - загружаем файлы через [Presigned URL](#получение-ссылки), прикрепляем ссылки на S3 в параметр `media`
 
 **Запрос**
 ```javascript
@@ -366,6 +378,10 @@ POST /api/events/tasks/
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+      "media": [ // Ссылки на S3
+         {"file": url"},
+         ...
+      ]
 }
 ```
 
@@ -386,7 +402,18 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
@@ -402,7 +429,7 @@ HTTP 200 OK
 - НЕ ИСПОЛЬЗУЕТСЯ для:
   - изменения исполнителя и отдела
   - изменения статуса задачи
-  - добавления комментариев, медиа
+  - добавления комментариев
 
 
 **Запрос**
@@ -415,6 +442,10 @@ PATCH /api/events/tasks/<id>/
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
+      "media": [ // Ссылки на S3
+         {"file": url"},
+         ...
+      ]
 }
 ```
 
@@ -435,13 +466,24 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "media": [json], // Медиа
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
       "incidents_active": int, // Количество активных инцидентов
       "risk_costs": int, // Сумма рисков
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
 }
 ```
 
@@ -471,6 +513,7 @@ HTTP 204 NO CONTENT
   - `department` - id отдела 
   - `user` - id пользователя
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+- При создании вместе с загрузкой файлов - загружаем файлы через [Presigned URL](#получение-ссылки), прикрепляем ссылки на S3 в параметр `media`
 
 **Запрос**
 ```javascript
@@ -501,7 +544,18 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "risks": [int], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
@@ -530,7 +584,10 @@ POST /api/events/tasks/
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [json], // Медиа
+      "media": [ // Ссылки на S3
+         {"file": url"},
+         ...
+      ]
       "risks": [int], // m2m на риски
 }
 ```
@@ -554,7 +611,18 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "risks": [], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
@@ -567,7 +635,7 @@ HTTP 200 OK
 - НЕ ИСПОЛЬЗУЕТСЯ для:
   - изменения исполнителя и отдела
   - изменения статуса
-  - добавления комментариев, медиа
+  - добавления комментариев
 
 
 **Запрос**
@@ -582,6 +650,10 @@ PATCH /api/events/incidents/<id>/
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
+      "media": [ // Ссылки на S3
+         {"file": url"},
+         ...
+      ]
 }
 ```
 
@@ -604,7 +676,18 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "risks": [], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
@@ -653,7 +736,18 @@ HTTP 200 OK
       "previous_user": int|null, // Предыдущий ответственный
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": false // Разрешение на удаление
     },
@@ -687,6 +781,10 @@ POST /api/events/actions/
       "new_department": int|null, // Новый отдел
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
+      "media": [ // Ссылки на S3
+         {"file": url"},
+         ...
+      ]
 }
 ```
 
@@ -706,7 +804,18 @@ HTTP 200 OK
       "previous_user": int|null, // Предыдущий ответственный
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
-      "media": [json], // Медиа
+      "media": [
+        {
+          "id": int,
+          "event": int,
+          "organization": int,
+          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "user": int,
+          "read_only": bool,
+          "allow_delete": bool
+        },
+        ...
+      ], 
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": false // Разрешение на удаление
 }
@@ -757,7 +866,7 @@ User-Agent: AndroidApp
 - Время жизни ссылки 24 часа 
 - Максимальный размер тела 50 Мб
 
-### Регистрация ссылки в системе
+### MediaCreate
 
 В случае успешной загрузки клиент регистрирует загруженный файл на сервере. При этом можно сразу же привязать медиафайл к задаче, инциденту или действию, если они на момент регистрации уже созданы. 
 
