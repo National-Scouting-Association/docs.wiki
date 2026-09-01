@@ -112,7 +112,7 @@ HTTP 200 OK
 
 **Запрос**
 ```javascript
-GET /api/events/<event_id>/// Разрешение на редактирование (обратный флаг)
+GET /api/events/<event_id>/
 ```
 
 **Ответ**
