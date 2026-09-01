@@ -757,12 +757,66 @@ User-Agent: AndroidApp
 - Время жизни ссылки 24 часа 
 - Максимальный размер тела 50 Мб
 
-### Регистрация результата
+### Регистрация ссылки в системе
 
-В случае успешной загрузки клиент регистрирует загруженный файл на сервере.
+В случае успешной загрузки клиент регистрирует загруженный файл на сервере. При этом можно сразу же привязать медиафайл к задаче, инциденту или действию, если они на момент регистрации уже созданы. 
 
 **Запрос**
-
 ```javascript
+POST /api/events/media/
+{
+  "file": url                  // Ссылка на S3
+  "event": int,                // Обязательный параметр - id события
+  "checklist_item": int|null,  // Необязательный параметр - id задачи
+  "incident": int|null,        // Необязательный параметр - id инцидента
+  "user_action": int|null,     // Необязательный параметр - id действия пользователя
+}
+```
 
+**Ответ**
+```javascript
+{
+  "id": int,
+  "event": int,
+  "organization": int,
+  "file": url,
+  "user": int,
+  "read_only": bool,
+  "allow_delete": bool,
+}
+```
+
+### MediaList
+- По умолчанию API возвращает вообще все медиа файлы, доступные для чтения текущему пользователю. Это не очень полезно, поэтому добавлена возможность фильтрации результата через параметры запроса: 
+  - `event` - id события
+  - `user` - id пользователя
+  - `incident` - id инцидента
+  - `checklist_item` - id задачи
+  - `user_action` - id действия пользователя
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+**Запрос**
+```javascript
+GET /api/events/media/
+```
+
+**Ответ**
+```javascript
+{
+  "count": int,
+  "next": url,
+  "previous": url,
+  "results": [
+    {
+      "id": int,
+      "event": int,
+      "organization": int,
+      "file": url,
+      "user": int,
+      "read_only": bool,
+      "allow_delete": bool,
+    },
+    ...
+  ]
+}
 ```
