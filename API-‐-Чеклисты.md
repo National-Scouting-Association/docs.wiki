@@ -268,6 +268,7 @@ HTTP 204 NO CONTENT
   - `status` - статус задачи (int)
   - `department` - id отдела 
   - `user` - id пользователя
+- Основной сценарий использования - запросить задачи по текущему событию `GET /api/events/tasks/?event=<event_id>` и заполнить ими интерфейс. 
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
 
 **Запрос**
