@@ -324,6 +324,7 @@ HTTP 200 OK
       "stage": EventStage,
       "position": int, // порядок в пределах события
       "status": ItemStatus,
+      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
       "department": int, // fk на отдел
@@ -350,6 +351,7 @@ POST /api/events/tasks/
       "stage": EventStage,
       "position": int, // порядок в пределах события
       "status": ItemStatus,
+      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
       "department": int, // fk на отдел
@@ -371,6 +373,7 @@ HTTP 200 OK
       "stage": EventStage,
       "position": int, // порядок в пределах события
       "status": ItemStatus,
+      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
       "department": int, // fk на отдел
@@ -416,6 +419,7 @@ HTTP 200 OK
       "stage": EventStage,
       "position": int, // порядок в пределах события
       "status": ItemStatus,
+      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
       "department": int, // fk на отдел
