@@ -140,8 +140,8 @@ HTTP 200 OK
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incident_count": int, // Сколько инцидентов сейчас активно
-      "risk_costs": decimal, // Сумма рисков
+      "incident_active": int, // Сколько инцидентов сейчас активно
+      "risk_costs": decimal // Сумма рисков
 }
 ```
 
@@ -186,7 +186,9 @@ HTTP 200 OK
       "host_team_logo": url,
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
-      "guest_team_logo": str
+      "guest_team_logo": str,
+      "incident_active": int, // Сколько инцидентов сейчас активно
+      "risk_costs": decimal // Сумма рисков
     },
     ...
   ]
@@ -238,7 +240,9 @@ HTTP 200 OK
       "host_team_logo": url,
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
-      "guest_team_logo": str
+      "guest_team_logo": str,
+      "incident_active": int, // Сколько инцидентов сейчас активно
+      "risk_costs": decimal // Сумма рисков
 }
 ```
 
