@@ -334,6 +334,7 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "media": [json], // Медиа
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
@@ -385,6 +386,7 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "media": [json], // Медиа
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
@@ -433,12 +435,13 @@ HTTP 200 OK
       "department": int, // fk на отдел
       "user": int, // fk на ответственного
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "media": [json], // Медиа
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
       "incidents_active": int, // Количество активных инцидентов
-      "risk_costs": int // Сумма рисков
+      "risk_costs": int, // Сумма рисков
 }
 ```
 
@@ -498,8 +501,8 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [], // m2m на прикреплённые файлы
-      "risks": [], // m2m на риски
+      "media": [json], // Медиа
+      "risks": [int], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
     },
@@ -527,8 +530,8 @@ POST /api/events/tasks/
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [], // m2m на прикреплённые файлы
-      "risks": [], // m2m на риски
+      "media": [json], // Медиа
+      "risks": [int], // m2m на риски
 }
 ```
 
@@ -551,7 +554,7 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [], // m2m на прикреплённые файлы
+      "media": [json], // Медиа
       "risks": [], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
@@ -601,7 +604,7 @@ HTTP 200 OK
       "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
-      "media": [], // m2m на прикреплённые файлы
+      "media": [json], // Медиа
       "risks": [], // m2m на риски
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool // Разрешение на удаление
@@ -650,7 +653,7 @@ HTTP 200 OK
       "previous_user": int|null, // Предыдущий ответственный
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
-      "media": [int], // Медиа
+      "media": [json], // Медиа
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": false // Разрешение на удаление
     },
@@ -684,7 +687,6 @@ POST /api/events/actions/
       "new_department": int|null, // Новый отдел
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
-      "media": [int], // Медиа
 }
 ```
 
@@ -704,7 +706,7 @@ HTTP 200 OK
       "previous_user": int|null, // Предыдущий ответственный
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
-      "media": [int], // Медиа
+      "media": [json], // Медиа
       "read_only": bool, // Разрешение на редактирование (обратный флаг)
       "allow_delete": false // Разрешение на удаление
 }
