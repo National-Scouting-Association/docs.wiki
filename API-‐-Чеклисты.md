@@ -1,6 +1,3 @@
-# Дата модель
-<img src="https://raw.githubusercontent.com/National-Scouting-Association/docs/refs/heads/main/images/Events.drawio.svg">
-
 # Ролевая модель
 
 ## Событие, матч 
@@ -142,7 +139,9 @@ HTTP 200 OK
       "host_team_logo": url,
       "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
-      "guest_team_logo": str
+      "guest_team_logo": str,
+      "incident_count": int, // Сколько инцидентов сейчас активно
+      "risk_costs": decimal, // Сумма рисков
 }
 ```
 
