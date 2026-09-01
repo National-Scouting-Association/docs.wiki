@@ -379,7 +379,7 @@ POST /api/events/tasks/
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "media": [ // Ссылки на S3
-         {"file": url"},
+         {"file": url},
          ...
       ]
 }
@@ -443,7 +443,7 @@ PATCH /api/events/tasks/<id>/
       "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
       "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
       "media": [ // Ссылки на S3
-         {"file": url"},
+         {"file": url},
          ...
       ]
 }
@@ -585,7 +585,7 @@ POST /api/events/tasks/
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
       "media": [ // Ссылки на S3
-         {"file": url"},
+         {"file": url},
          ...
       ]
       "risks": [int], // m2m на риски
@@ -651,7 +651,7 @@ PATCH /api/events/incidents/<id>/
       "escalate_if_unresolved": bool, // Эскалировать, если просрочен
       "severity_if_unresolved": IncidentSeverity, 
       "media": [ // Ссылки на S3
-         {"file": url"},
+         {"file": url},
          ...
       ]
 }
@@ -782,7 +782,7 @@ POST /api/events/actions/
       "new_user": int|null, // Новый ответственный
       "comment": str, // Комментарий
       "media": [ // Ссылки на S3
-         {"file": url"},
+         {"file": url},
          ...
       ]
 }
