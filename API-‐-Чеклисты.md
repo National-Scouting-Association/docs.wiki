@@ -960,7 +960,8 @@ HTTP 200 OK
       "description": str,
       "department": int|null,
       "user": int,
-      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча
+                                        // (например, "-02:00:00" - за два часа до начала)
       "incident_auto_trigger": bool,
       "incident_template": int,
       "read_only": true,
@@ -997,7 +998,8 @@ HTTP 200 OK
       "severity": IncidentSeverity,
       "department": int|null,
       "user": int,
-      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча 
+                                        // (например, "-02:00:00" - за два часа до начала)
       "risks": [int], 
       "escalate_if_unresolved": bool,
       "severity_if_unresolved": IncidentSeverity,
@@ -1047,7 +1049,8 @@ HTTP 200 OK
           "description": str,
           "department": int,
           "user": int,
-          "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+          "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча 
+                                            // (например, "-02:00:00" - за два часа до начала)
           "incident_auto_trigger": bool,
           "incident_template": int|null,
           "read_only": true,
