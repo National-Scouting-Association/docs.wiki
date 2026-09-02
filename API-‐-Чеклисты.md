@@ -929,3 +929,133 @@ GET /api/events/media/
   ]
 }
 ```
+
+## Шаблоны
+
+### Шаблоны задач (ChecklistItemTemplate) - List
+- ChecklistItemTemplate - шаблон, содержащий все необходимые поля для быстрого создания задачи. Предполагается, что пользователь открывает форму создания задачи (её пока нет в фигме, хотя есть кнопка "+" для её открытия), и может при желании выбрать из выпадающего списка один из шаблонов. При этом значения полей `stage`, `name`, `description`, `department`, `user`, `incident_auto_trigger`, `incident_template` копируются из шаблона в поля формы, в поле `checklist_item_template` записывается `id` шаблона, а в поле `resolve_until` записывается сумма датывремени начала матча и значения поля `resolve_until` шаблона.
+- Второй юзкейс - автоматическая генерация задач на сервере
+- Создаётся и редактируется через панель администратора
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+**Запрос**
+```
+GET /api/events/tasks/templates/
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+  "count": int,
+  "next": url,
+  "previous": url,
+  "results": [
+    {
+      "id": int,
+      "organization": int,
+      "stage": EventStage,
+      "position": int,
+      "name": str,
+      "description": str,
+      "department": int|null,
+      "user": int,
+      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+      "incident_auto_trigger": bool,
+      "incident_template": int,
+      "read_only": true,
+      "allow_delete": false
+    },
+    ...
+  ]
+}
+
+### Шаблоны инцидентов (IncidentTemplate) - List
+- IncidentTemplate - шаблон, содержащий все необходимые поля для быстрого создания инцидента. Предполагается, что пользователь открывает форму создания инцидента, и может при желании выбрать из выпадающего списка один из шаблонов. При этом значения полей `name`, `description`, `department`, `user`, `escalate_if_unresolved`, `severity_if_unresolved` копируются из шаблона в поля формы, в поле `incident_template` записывается `id` шаблона, а в поле `resolve_until` записывается сумма датывремени начала матча и значения поля `resolve_until` шаблона.
+- Второй юзкейс - автоматическая генерация инцидентов на сервере по задачам с включённым `incident_auto_trigger`
+- Создаётся и редактируется через панель администратора
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+**Запрос**
+```
+GET /api/events/incidents/templates/
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+  "count": int,
+  "next": url,
+  "previous": url,
+  "results": [
+    {
+      "id": int,
+      "organization": int,
+      "name": str,
+      "description": str,
+      "severity": IncidentSeverity,
+      "department": int|null,
+      "user": int,
+      "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+      "risks": [int], 
+      "escalate_if_unresolved": bool,
+      "severity_if_unresolved": IncidentSeverity,
+      "read_only": true,
+      "allow_delete": false
+    },
+    ...
+  ]
+}
+```
+
+
+### Шаблоны списков задач (ChecklistTemplate) - List
+- НЕ ИСПОЛЬЗУЕТСЯ в текущей версии интерфейса (возможно, будет нужен позже)
+- ChecklistTemplate - именованный список шаблонов задач (ChecklistItemTemplate), предназначенный для генерации готовых списков задач по определённой цели - например, "Организация выездного матча", "Организация домашнего матча", и т.д.
+- Создаётся и редактируется через панель администратора
+- Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
+
+**Запрос**
+```
+GET /api/events/templates/
+```
+
+**Ответ**
+```javascript
+HTTP 200 OK
+{
+  "count": int,
+  "next": url,
+  "previous": url,
+  "results": [
+    {
+      "id": int,
+      "organization": int,
+      "name": str,
+      "description": str,
+      "department": int|null,
+      "read_only": true,
+      "allow_delete": false,
+      "checklist_item_templates": [
+        {
+          "id": int,
+          "organization": int,
+          "stage": EventStage,
+          "position": int,
+          "name": str,
+          "description": str,
+          "department": int,
+          "user": int,
+          "resolve_until": "HH:MM:SS"|null, // Срок исполнения относительно начала матча (например, "-02:00:00" - за два часа до начала)
+          "incident_auto_trigger": bool,
+          "incident_template": int|null,
+          "read_only": true,
+          "allow_delete": false
+        },
+        ...
+      ]
+    }
+  ]
+}
+```
