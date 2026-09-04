@@ -163,7 +163,13 @@ GET /api/events/<event_id>/departments/?stage=
   {
     "id": int,                       // id отдела
     "name": str,                     // Название отдела
-    "department_head": str,          // ФИО начальника
+    "department_head": {             // Данные начальника
+      "id": int,                       // id пользователя
+      "first_name": str,               // Имя
+      "last_name": str,                // Фамилия
+      "avatar": url,                   // Аватар
+      "user_role": UserRole            // Должность
+    },
     "incidents_active": int,         // Сколько инцидентов сейчас активно
     "risk_costs": decimal,           // Сумма рисков
     "progress_percent": int,         // Прогресс выполнения в процентах
@@ -177,6 +183,53 @@ GET /api/events/<event_id>/departments/?stage=
 
 ```
 
+### EventOrganization
+- Возвращает структуру организации по событию
+- Показываются все отделы, начальники, и т.д., даже если они не имеют задач
+- Доступен для чтения всем сотрудникам организации (не сотрудникам вернётся HTTP404)
+
+**Запрос**
+```
+GET /api/events/<event_id>/organization/
+```
+
+**Ответ**
+```javascript
+{
+  "id": int,
+  "name": str,              // Название организации
+  "location": str,          // Локация организации (пока не используется)
+  "logo": url,              // Логотип организации (пока не используется)
+  "description": str,       // Описание (пока не используется)
+  "admins": [               // Данные начальников (UserRole 1, 2, 10)
+    {
+      "id": int,                       // id пользователя
+      "first_name": str,               // Имя
+      "last_name": str,                // Фамилия
+      "avatar": url,                   // Аватар
+      "user_role": UserRole            // Должность
+    },
+    ...
+  ],
+  "departments": [          // Отделы
+    {
+      "id": int,
+      "name": str,          // Название отдела
+      "all_users": [        // Данные всех сотрудников, сортированные по должности
+        {
+          "id": int,                       // id пользователя
+          "first_name": str,               // Имя
+          "last_name": str,                // Фамилия
+          "avatar": url,                   // Аватар
+          "user_role": UserRole            // Должность
+        },
+        ...
+      ],
+    },
+    ...
+  ]
+}
+```
 
 ### EventList
 
