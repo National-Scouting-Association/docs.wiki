@@ -83,6 +83,7 @@ class IncidentSeverity(IntEnum): # Серьёзность инцидента
     Critical = 2
     Major = 3
 
+
 class UserRole(IntEnum):
     Demo = 0             # Служебная роль - демо-пользователь, используется только в демо-организациях. 
     Admin = 1            # * Администратор с максимальным набором прав
@@ -140,28 +141,28 @@ GET /api/events/<event_id>/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "match": int|null, // fk на игру
-      "name": str, // Название события
-      "name_en": str, // Название на английском
-      "location": str, // Место проведения
+      "organization": int,        // fk на организацию
+      "match": int|null,          // fk на игру
+      "name": str,                // Название события
+      "name_en": str,             // Название на английском
+      "location": str,            // Место проведения
       "location_en": str,
-      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
-      "utc_offset": str, // HH:MM:SS
+      "utc_datetime": str,        // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str,          // HH:MM:SS
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool, // Разрешение на удаление
-      "stage": int, // Текущий этап, см. enum EventStage
-      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "read_only": bool,          // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool,       // Разрешение на удаление
+      "stage": EventStage,        // Текущий этап
+      "host_team_name": str,      // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
-      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name": str,     // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incidents_active": int, // Сколько инцидентов сейчас активно
-      "risk_costs": decimal // Сумма рисков
+      "incidents_active": int,    // Сколько инцидентов сейчас активно
+      "risk_costs": decimal       // Сумма рисков
 }
 ```
 
@@ -267,24 +268,24 @@ GET /api/events/3/my_status/
 ```javascript
 HTTP200 OK
 {
-  "incidents_active": int,
-  "risk_costs": decimal,
-  "progress_percent": int,
-  "checklist_items_resolved": int,
-  "checklist_items_approved": int,
-  "checklist_items_total": int,
-  "checklist_approved": bool,
-  "organization": {
+  "incidents_active": int,         // Сколько инцидентов сейчас активно
+  "risk_costs": decimal,           // Сумма рисков
+  "progress_percent": int,         // Прогресс выполнения в процентах
+  "checklist_items_resolved": int, // Задач выполнено 
+  "checklist_items_approved": int, // Задач принято
+  "checklist_items_total": int,    // Задач всего
+  "checklist_approved": bool       // Приняты ли все задачи
+  "organization": {                // Данные организации
     "id": int,
-    "name": str,
-    "user_role": UserRole, // Глобальная роль текущего пользователя в организации 
+    "name": str,                   // Название организации
+    "user_role": UserRole,         // Глобальная роль текущего пользователя в организации 
   },
   "departments": [
     {
       "id": int,
-      "name": str,
-      "user_role": UserRole, // Роль текущего пользователя в отделе (может оверрайдиться более высокой глобальной)
-      "subordinates": [
+      "name": str,                 // Название отдела
+      "user_role": UserRole,       // Роль текущего пользователя в отделе (может оверрайдиться более высокой глобальной)
+      "subordinates": [            // Список подчинённых. Первый элемент - всегда сам юзер
         {
           "id": int,
           "first_name": str,
@@ -323,28 +324,28 @@ HTTP 200 OK
   "results": [
     {
       "id": int,
-      "organization": int, // fk на организацию
-      "match": int|null, // fk на игру
-      "name": str, // Название события
-      "name_en": str, // Название на английском
-      "location": str, // Место проведения
+      "organization": int,           // fk на организацию
+      "match": int|null,             // fk на игру
+      "name": str,                   // Название события
+      "name_en": str,                // Название на английском
+      "location": str,               // Место проведения
       "location_en": str,
-      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
-      "utc_offset": str, // HH:MM:SS
+      "utc_datetime": str,           // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str,             // HH:MM:SS
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool, // Разрешение на удаление
-      "stage": int, // Текущий этап, см. enum EventStage
-      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "read_only": bool,             // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool,          // Разрешение на удаление
+      "stage": EventStage,           // Текущий этап
+      "host_team_name": str,         // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
-      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name": str,        // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incidents_active": int, // Сколько инцидентов сейчас активно
-      "risk_costs": decimal // Сумма рисков
+      "incidents_active": int,       // Сколько инцидентов сейчас активно
+      "risk_costs": decimal          // Сумма рисков
     },
     ...
   ]
@@ -359,13 +360,13 @@ HTTP 200 OK
 ```javascript
 PATCH /api/events/<event_id>/
     {
-      "match": int|null, // fk на игру
-      "name": str, // Название события
-      "name_en": str, // Название на английском
-      "location": str, // Место проведения
+      "match": int|null,        // fk на игру
+      "name": str,              // Название события
+      "name_en": str,           // Название на английском
+      "location": str,          // Место проведения
       "location_en": str,
-      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
-      "utc_offset": str, // HH:MM:SS
+      "utc_datetime": str,      // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str,        // HH:MM:SS
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
@@ -377,28 +378,28 @@ PATCH /api/events/<event_id>/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "match": int|null, // fk на игру
-      "name": str, // Название события
-      "name_en": str, // Название на английском
-      "location": str, // Место проведения
+      "organization": int,           // fk на организацию
+      "match": int|null,             // fk на игру
+      "name": str,                   // Название события
+      "name_en": str,                // Название на английском
+      "location": str,               // Место проведения
       "location_en": str,
-      "utc_datetime": str, // ISO datetime, например, "2026-08-19T13:15:00+03:00"
-      "utc_offset": str, // HH:MM:SS
+      "utc_datetime": str,           // ISO datetime, например, "2026-08-19T13:15:00+03:00"
+      "utc_offset": str,             // HH:MM:SS
       "description": str,
       "attendance": int|null,
       "revenue": decimal|null,
-      "read_only": bool, 
-      "allow_delete": bool,
-      "stage": int, // Текущий этап, см. enum EventStage
-      "host_team_name": str, // Название команды хозяев (отображаются первыми/слева)
+      "read_only": bool,             // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool,          // Разрешение на удаление
+      "stage": EventStage,           // Текущий этап
+      "host_team_name": str,         // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
-      "guest_team_name": str, // Название команды хозяев (отображаются вторыми/справа)
+      "guest_team_name": str,        // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
-      "incidents_active": int, // Сколько инцидентов сейчас активно
-      "risk_costs": decimal // Сумма рисков
+      "incidents_active": int,       // Сколько инцидентов сейчас активно
+      "risk_costs": decimal          // Сумма рисков
 }
 ```
 
@@ -446,36 +447,36 @@ HTTP 200 OK
   "results": [
     {
       "id": int,
-      "organization": int, // fk на организацию
-      "checklist_item_template": int|null, // fk на шаблон задачи
-      "event": int, // fk на событие
+      "organization": int,                    // fk на организацию
+      "checklist_item_template": int|null,    // fk на шаблон задачи
+      "event": int,                           // fk на событие
       "stage": EventStage,
-      "position": int, // порядок в пределах события
+      "position": int,                        // порядок в пределах события
       "status": ItemStatus,
-      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
+      "previously_declined": bool,            // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "department": int,                      // fk на отдел
+      "user": int,                            // fk на ответственного
+      "resolve_until": str,                   // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
-      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool, // Разрешение на удаление
-      "incidents_active": int, // Количество активных инцидентов
-      "risk_costs": int // Сумма рисков
+      "incident_auto_trigger": bool,          // Включение автоматического срабатывания инцидента 
+      "incident_template": int,               // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool,                      // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool,                   // Разрешение на удаление
+      "incidents_active": int,                // Количество активных инцидентов
+      "risk_costs": int                       // Сумма рисков
     },
   ]
 }
@@ -489,20 +490,20 @@ HTTP 200 OK
 ```javascript
 POST /api/events/tasks/
 {
-      "checklist_item_template": int|null, // fk на шаблон задачи
-      "event": int, // fk на событие
+      "checklist_item_template": int|null,    // fk на шаблон задачи
+      "event": int,                           // fk на событие
       "stage": EventStage,
-      "position": int, // порядок в пределах события
+      "position": int,                        // порядок в пределах события
       "status": ItemStatus,
-      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
+      "previously_declined": bool,            // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
-      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
-      "media": [ // Ссылки на S3
+      "department": int,                      // fk на отдел
+      "user": int,                            // fk на ответственного
+      "resolve_until": str,                   // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool,          // Включение автоматического срабатывания инцидента 
+      "incident_template": int,               // fk на шаблон инцидента для автоматического срабатывания
+      "media": [                              // Ссылки на S3
          {"file": url},
          ...
       ]
@@ -514,36 +515,36 @@ POST /api/events/tasks/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "checklist_item_template": int|null, // fk на шаблон задачи
-      "event": int, // fk на событие
+      "organization": int,                     // fk на организацию
+      "checklist_item_template": int|null,     // fk на шаблон задачи
+      "event": int,                            // fk на событие
       "stage": EventStage,
-      "position": int, // порядок в пределах события
+      "position": int,                         // порядок в пределах события
       "status": ItemStatus,
-      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
+      "previously_declined": bool,             // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "department": int,                       // fk на отдел
+      "user": int,                             // fk на ответственного
+      "resolve_until": str,                    // ISO datetime, например, "2026-05-28T22:00:00+03:00"
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
-      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
-      "incidents_active": int, // Количество активных инцидентов
-      "risk_costs": int // Сумма рисков
+      "incident_auto_trigger": bool,          // Включение автоматического срабатывания инцидента 
+      "incident_template": int,               // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool,                      // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool                    // Разрешение на удаление
+      "incidents_active": int,                // Количество активных инцидентов
+      "risk_costs": int                       // Сумма рисков
 }
 ```
 
@@ -560,13 +561,13 @@ HTTP 200 OK
 ```javascript
 PATCH /api/events/tasks/<id>/
 {
-      "position": int, // порядок в пределах события
+      "position": int,                   // порядок в пределах события
       "name": str,
       "description": str,
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
-      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
-      "media": [ // Ссылки на S3
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool,     // Включение автоматического срабатывания инцидента 
+      "incident_template": int,          // fk на шаблон инцидента для автоматического срабатывания
+      "media": [                         // Ссылки на S3
          {"file": url},
          ...
       ]
@@ -578,30 +579,30 @@ PATCH /api/events/tasks/<id>/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "checklist_item_template": int|null, // fk на шаблон задачи
-      "event": int, // fk на событие
+      "organization": int,                     // fk на организацию
+      "checklist_item_template": int|null,     // fk на шаблон задачи
+      "event": int,                            // fk на событие
       "stage": EventStage,
-      "position": int, // порядок в пределах события
+      "position": int,                         // порядок в пределах события
       "status": ItemStatus,
-      "previously_declined": bool, // Была ранее отклонена при приёмке или нет
+      "previously_declined": bool,             // Была ранее отклонена при приёмке или нет
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "incident_auto_trigger": bool, // Включение автоматического срабатывания инцидента 
-      "incident_template": int, // fk на шаблон инцидента для автоматического срабатывания
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
-      "incidents_active": int, // Количество активных инцидентов
-      "risk_costs": int, // Сумма рисков
+      "department": int,                       // fk на отдел
+      "user": int,                             // fk на ответственного
+      "resolve_until": str,                    // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "incident_auto_trigger": bool,           // Включение автоматического срабатывания инцидента 
+      "incident_template": int,                // fk на шаблон инцидента для автоматического срабатывания
+      "read_only": bool,                       // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool                     // Разрешение на удаление
+      "incidents_active": int,                 // Количество активных инцидентов
+      "risk_costs": int,                       // Сумма рисков
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
@@ -655,35 +656,35 @@ HTTP 200 OK
   "results": [
     {
       "id": int,
-      "organization": int, // fk на организацию
-      "incident_template": int|null, // fk на шаблон
-      "event": int, // fk на событие
-      "checklist_items": [int], // m2m на задачи 
+      "organization": int,               // fk на организацию
+      "incident_template": int|null,     // fk на шаблон
+      "event": int,                      // fk на событие
+      "checklist_items": [int],          // m2m на задачи 
       "stage": EventStage,
       "status": ItemStatus,
-      "severity": IncidentSeverity, // Серьёзность
+      "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
-      "severity_if_unresolved": IncidentSeverity, 
+      "department": int,                 // fk на отдел
+      "user": int,                       // fk на ответственного
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool,    // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, // Серьёзность при эскалации
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "risks": [int], // m2m на риски
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
+      "risks": [int],                    // id рисков
+      "read_only": bool,                 // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool               // Разрешение на удаление
     },
   ]
 }
@@ -701,19 +702,19 @@ HTTP 200 OK
 ```javascript
 POST /api/events/tasks/
 {
-      "incident_template": int|null, // fk на шаблон
-      "event": int, // fk на событие
+      "incident_template": int|null,     // fk на шаблон
+      "event": int,                      // fk на событие
       "stage": EventStage,
-      "severity": IncidentSeverity, // Серьёзность
+      "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "checklist_items": [int], // m2m на задачи 
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
-      "severity_if_unresolved": IncidentSeverity, 
-      "media": [ // Ссылки на S3
+      "department": int,                 // fk на отдел
+      "user": int,                       // fk на ответственного
+      "checklist_items": [int],          // id задач
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool,    // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, // Серьёзность при эскалации
+      "media": [                         // Ссылки на S3
          {"file": url},
          ...
       ]
@@ -727,36 +728,35 @@ POST /api/events/tasks/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "incident_template": int|null, // fk на шаблон
-      "event": int, // fk на событие
-      "checklist_items": [int], // m2m на задачи 
+      "organization": int,               // fk на организацию
+      "incident_template": int|null,     // fk на шаблон
+      "event": int,                      // fk на событие
+      "checklist_items": [int],          // id задач 
       "stage": EventStage,
       "status": ItemStatus,
-      "severity": IncidentSeverity, // Серьёзность
+      "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
-      "severity_if_unresolved": IncidentSeverity, 
+      "department": int,                 // fk на отдел
+      "user": int,                       // fk на ответственного
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool,    // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, // Серьёзность при эскалации
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "risks": [], // id рисков
-      "risk_costs": decimal // Сумма возможных убытков
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
+      "risks": [int],                    // id рисков
+      "read_only": bool,                 // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool               // Разрешение на удаление
 }
 ```
 
@@ -775,19 +775,19 @@ HTTP 200 OK
 PATCH /api/events/incidents/<id>/
 {
       "stage": EventStage,
-      "severity": IncidentSeverity, // Серьёзность
+      "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
-      "checklist_items": [int], // m2m на задачи 
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
-      "severity_if_unresolved": IncidentSeverity, 
-      "media": [ // Ссылки на S3
+      "checklist_items": [int],          // m2m на задачи 
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool,    // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, // Серьёзность при эскалации
+      "media": [                         // Ссылки на S3
          {"file": url},
          ...
       ],
-      "risks": [], // id рисков
-      "risk_costs": decimal // Сумма возможных убытков
+      "risks": [],                       // id рисков
+      "risk_costs": decimal              // Сумма возможных убытков
 }
 ```
 
@@ -796,35 +796,35 @@ PATCH /api/events/incidents/<id>/
 HTTP 200 OK
 {
       "id": int,
-      "organization": int, // fk на организацию
-      "incident_template": int|null, // fk на шаблон
-      "event": int, // fk на событие
-      "checklist_items": [int], // m2m на задачи 
+      "organization": int,               // fk на организацию
+      "incident_template": int|null,     // fk на шаблон
+      "event": int,                      // fk на событие
+      "checklist_items": [int],          // m2m на задачи 
       "stage": EventStage,
       "status": ItemStatus,
-      "severity": IncidentSeverity, // Серьёзность
+      "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
-      "department": int, // fk на отдел
-      "user": int, // fk на ответственного
-      "resolve_until": str, // ISO datetime, например, "2026-05-28T22:00:00+03:00"
-      "escalate_if_unresolved": bool, // Эскалировать, если просрочен
-      "severity_if_unresolved": IncidentSeverity, 
+      "department": int,                 // fk на отдел
+      "user": int,                       // fk на ответственного
+      "resolve_until": str,              // ISO datetime, например, "2026-05-28T22:00:00+03:00"
+      "escalate_if_unresolved": bool,    // Эскалировать, если просрочен
+      "severity_if_unresolved": IncidentSeverity, // Серьёзность при эскалации
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "risks": [], // m2m на риски
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": bool // Разрешение на удаление
+      "risks": [int],                    // id рисков
+      "read_only": bool,                 // Разрешение на редактирование (обратный флаг)
+      "allow_delete": bool               // Разрешение на удаление
 }
 ```
 
@@ -858,8 +858,8 @@ HTTP 200 OK
       "name": str,
       "description": str,
       "cost": decimal,
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": false // Разрешение на удаление
+      "read_only": bool,        // Разрешение на редактирование (обратный флаг)
+      "allow_delete": false     // Разрешение на удаление
     },
     ...
   ]
@@ -897,31 +897,31 @@ HTTP 200 OK
   "results": [
     {
       "id": int,
-      "user": int, // fk на пользователя
-      "event": int, // fk на событие
-      "checklist_item": int|null, // fk на задачу
-      "incident": int|null, // fk на инцидент
-      "previous_status": int|null, // Предыдущий статус
-      "new_status": int|null, // Новый статус
-      "previous_department": int|null, // Предыдущий отдел
-      "new_department": int|null, // Новый отдел
-      "previous_user": int|null, // Предыдущий ответственный
-      "new_user": int|null, // Новый ответственный
-      "comment": str, // Комментарий
+      "user": int,                       // fk на пользователя
+      "event": int,                      // fk на событие
+      "checklist_item": int|null,        // fk на задачу
+      "incident": int|null,              // fk на инцидент
+      "previous_status": int|null,       // Предыдущий статус
+      "new_status": int|null,            // Новый статус
+      "previous_department": int|null,   // Предыдущий отдел
+      "new_department": int|null,        // Новый отдел
+      "previous_user": int|null,         // Предыдущий ответственный
+      "new_user": int|null,              // Новый ответственный
+      "comment": str,                    // Комментарий
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": false // Разрешение на удаление
+      "read_only": bool,                 // Разрешение на редактирование (обратный флаг)
+      "allow_delete": false              // Разрешение на удаление
     },
     ...
   ]
@@ -946,14 +946,14 @@ HTTP 200 OK
 POST /api/events/actions/
 {
       "id": int,
-      "event": int, // fk на событие
-      "checklist_item": int|null, // fk на задачу
-      "incident": int|null, // fk на инцидент
-      "new_status": int|null, // Новый статус
-      "new_department": int|null, // Новый отдел
-      "new_user": int|null, // Новый ответственный
-      "comment": str, // Комментарий
-      "media": [ // Ссылки на S3
+      "event": int,                     // fk на событие
+      "checklist_item": int|null,       // fk на задачу
+      "incident": int|null,             // fk на инцидент
+      "new_status": int|null,           // Новый статус
+      "new_department": int|null,       // Новый отдел
+      "new_user": int|null,             // Новый ответственный
+      "comment": str,                   // Комментарий
+      "media": [                        // Ссылки на S3
          {"file": url},
          ...
       ]
@@ -965,31 +965,31 @@ POST /api/events/actions/
 HTTP 200 OK
 {
       "id": int,
-      "user": int, // fk на пользователя
-      "event": int, // fk на событие
-      "checklist_item": int|null, // fk на задачу
-      "incident": int|null, // fk на инцидент
-      "previous_status": int|null, // Предыдущий статус
-      "new_status": int|null, // Новый статус
-      "previous_department": int|null, // Предыдущий отдел
-      "new_department": int|null, // Новый отдел
-      "previous_user": int|null, // Предыдущий ответственный
-      "new_user": int|null, // Новый ответственный
-      "comment": str, // Комментарий
+      "user": int,                       // fk на пользователя
+      "event": int,                      // fk на событие
+      "checklist_item": int|null,        // fk на задачу
+      "incident": int|null,              // fk на инцидент
+      "previous_status": int|null,       // Предыдущий статус
+      "new_status": int|null,            // Новый статус
+      "previous_department": int|null,   // Предыдущий отдел
+      "new_department": int|null,        // Новый отдел
+      "previous_user": int|null,         // Предыдущий ответственный
+      "new_user": int|null,              // Новый ответственный
+      "comment": str,                    // Комментарий
       "media": [
         {
           "id": int,
           "event": int,
           "organization": int,
-          "file": "https://storage.yandexcloud.net/hockeyscoutpro-static/svg/hs_pro_logo.svg",
+          "file": url,
           "user": int,
           "read_only": bool,
           "allow_delete": bool
         },
         ...
       ], 
-      "read_only": bool, // Разрешение на редактирование (обратный флаг)
-      "allow_delete": false // Разрешение на удаление
+      "read_only": bool,                 // Разрешение на редактирование (обратный флаг)
+      "allow_delete": false              // Разрешение на удаление
 }
 ```
 
