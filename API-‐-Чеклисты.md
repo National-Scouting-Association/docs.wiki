@@ -82,8 +82,8 @@ class EventStage(IntEnum): # Указание на этап события, ли
 
 class IncidentSeverity(IntEnum): # Серьёзность инцидента
     Minor = 1
-    Critical = 2
-    Major = 3
+    Major = 2
+    Critical = 3
 
 
 class UserRole(IntEnum):
@@ -163,9 +163,79 @@ HTTP 200 OK
       "guest_team_name": str,     // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
+      "risk_costs": decimal,       // Сумма рисков
+      "stages_status": {          // Общий статус по этапам
+        "before": {                        // До матча
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        },
+        "during": {                        // Во время
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        },
+        "after": {                         // После
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        }
+      },
       "incidents_active": int,    // Сколько инцидентов сейчас активно
-      "risk_costs": decimal       // Сумма рисков
+      "incidents_critical": int,  // Из них критических
+      "incidents_major": int,     // Из них серьёзных
+      "incidents_minor": int,     // Из них незначительных
+      "top_incidents": [          // до 3 важнейших инцидентов
+        {
+          "id": int,
+          "name": str,            // Название
+          "created": str          // ISO datetime,
+          "severity": IncidentSeverity,
+          "department_name": str  // Название отдела
+        },
+        ...
+      ],
+      "top_departments": [        // до 3 отделов с худшим статусом
+        {
+          "id": 3,
+          "name": str, 
+          "before_percent": int,  // % готовности до
+          "during_percent": int,  // % готовности во время
+          "after_percent": int,   // % готовности после
+          "incidents_active": int // активных инцидентов
+        },
+        ...
+      ]
 }
+```
+
+
+### OrganizationConfigList
+- Возвращает конфиги организаций, в которых состоит пользователь.
+
+**Запрос**
+```javascript
+GET /api/events/config/
+```
+
+**Ответ**
+```javascript
+[
+  {
+    "id": 1,
+    "organization": int,                 // id организации
+    "default_incident_responsible": int, // id ответственного за инциденты 
+    "teams": [                           // команды, для которых в организации будут генериться события
+      {
+        "id": int,
+        "name": str,
+        "name_en": str,
+        ...
+      }
+    ]
+  },
+  ...
+]
 ```
 
 
@@ -307,7 +377,9 @@ HTTP200 OK
 Предусмотрен ListView событий - на случай, если мы решим делать отдельный календарь. 
 
 **Запрос**
-- Доступены параметры запроса:
+- Доступны параметры запроса:
+  - `team` - показывать только события команды с этим id
+  - `rolling_window` - показывать события для главной страницы (просходящие в окне +- 2 дней)
   - `stage` - одно из `past`, `current`, `future` - показывать только прошедшие, текущие, будущие события соответственно
   - `q` - строка для поиска по параметру `name`
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
@@ -347,7 +419,49 @@ HTTP 200 OK
       "guest_team_name_en": str,
       "guest_team_logo": str,
       "incidents_active": int,       // Сколько инцидентов сейчас активно
-      "risk_costs": decimal          // Сумма рисков
+      "risk_costs": decimal,         // Сумма рисков
+      "stages_status": {          // Общий статус по этапам
+        "before": {                        // До матча
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        },
+        "during": {                        // Во время
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        },
+        "after": {                         // После
+          "progress_percent": int,                 // Готовность
+          "checklist_items_not_resolved": int,     // Не готовы
+          "checklist_items_total": int             // Всего
+        }
+      },
+      "incidents_active": int,    // Сколько инцидентов сейчас активно
+      "incidents_critical": int,  // Из них критических
+      "incidents_major": int,     // Из них серьёзных
+      "incidents_minor": int,     // Из них незначительных
+      "top_incidents": [          // до 3 важнейших инцидентов
+        {
+          "id": int,
+          "name": str,            // Название
+          "created": str          // ISO datetime,
+          "severity": IncidentSeverity,
+          "department_name": str  // Название отдела
+        },
+        ...
+      ],
+      "top_departments": [        // до 3 отделов с худшим статусом
+        {
+          "id": 3,
+          "name": str, 
+          "before_percent": int,  // % готовности до
+          "during_percent": int,  // % готовности во время
+          "after_percent": int,   // % готовности после
+          "incidents_active": int // активных инцидентов
+        },
+        ...
+      ]
     },
     ...
   ]
@@ -1243,3 +1357,12 @@ HTTP 200 OK
   ]
 }
 ```
+
+## Главная страница
+
+Для работы с API на главной странице:
+- Отправляем [запрос на конфигурации](#organizationconfiglist). Из каждого конфига извлекаем список команд. Вкладки главной называем по параметру `name` или `name_en` команд
+- Содержание вкладки определяется по id команды. Отправляем [запрос списка событий](#EventList) с параметрами `?team={id}&rolling_window=1`. В ответ вернутся полные детали всех событий с командой в окне +- 2 дня от текущего момента. Из них заполняем большую часть интерфейса деталей.
+- Периодически [перезапрашиваем](#EventDetail) открытое сейчас событие по id
+- Блок "Спортивный результат" изначально отрисовываем по [запросу](#MatchDetail). Статус матча отображаем по параметру `stage` события. 
+- Для обновления блока "Спортивный результат" используем вебсокет-броадкастер https://github.com/National-Scouting-Association/docs/wiki/API-%E2%80%90-5-%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F
