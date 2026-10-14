@@ -380,7 +380,6 @@ HTTP200 OK
 - Доступны параметры запроса:
   - `team` - показывать только события команды с этим id
   - `rolling_window` - показывать события для главной страницы (просходящие в окне +- 2 дней)
-  - `stage` - одно из `past`, `current`, `future` - показывать только прошедшие, текущие, будущие события соответственно
   - `q` - строка для поиска по параметру `name`
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
 
