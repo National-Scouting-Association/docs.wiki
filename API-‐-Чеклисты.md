@@ -991,9 +991,8 @@ HTTP 200 OK
 
 - По умолчанию API возвращает вообще все действия, доступные для чтения текущему пользователю. Это не очень полезно, поэтому добавлена возможность фильтрации результата через параметры запроса: 
   - `event` - id события, самый нужный нам параметр
-  - `stage` - этап события (int)
-  - `status` - статус инцидента (int)
-  - `department` - id отдела 
+  - `checklist_item` - id задачи
+  - `incident` - id инцидента
   - `user` - id пользователя
 - Используется [LimitOffsetPagination](https://www.django-rest-framework.org/api-guide/pagination/#limitoffsetpagination)
 
