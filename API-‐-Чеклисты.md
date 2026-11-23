@@ -160,9 +160,13 @@ HTTP 200 OK
       "host_team_name": str,      // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
+      "host_team_location": str,
+      "host_team_location_en": str,
       "guest_team_name": str,     // Название команды хозяев (отображаются вторыми/справа)
       "guest_team_name_en": str,
       "guest_team_logo": str,
+      "guest_team_location": str,
+      "guest_team_location_en": str,
       "risk_costs": decimal,       // Сумма рисков
       "stages_status": {          // Общий статус по этапам
         "before": {                        // До матча
@@ -206,6 +210,14 @@ HTTP 200 OK
         },
         ...
       ]
+      "match_stats": {
+          "goals_p1": [int, int]|null,      // Голы в 1 периоде
+          "goals_p2": [int, int]|null,      // Голы в 2 периоде
+          "goals_p3": [int, int]|null,      // Голы в 3 периоде
+          "goals_ще": [int, int]|null,      // Голы в овертайме
+          "shots_on_goal": [int, int]|null, // Броски
+          "penalty": [int, int]|null        // Штрафные
+  }
 }
 ```
 
