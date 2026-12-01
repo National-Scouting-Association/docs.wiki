@@ -43,6 +43,7 @@ class League(IntEnum):
     BCHL = 19
     NAHL = 20
     NCAA = 21
+    BY = 22
 
 class Priority(IntEnum):
     A = 5
