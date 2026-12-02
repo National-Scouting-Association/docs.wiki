@@ -214,7 +214,7 @@ HTTP 200 OK
           "goals_p1": [int, int]|null,      // Голы в 1 периоде
           "goals_p2": [int, int]|null,      // Голы в 2 периоде
           "goals_p3": [int, int]|null,      // Голы в 3 периоде
-          "goals_ще": [int, int]|null,      // Голы в овертайме
+          "goals_ot": [int, int]|null,      // Голы в овертайме
           "shots_on_goal": [int, int]|null, // Броски
           "penalty": [int, int]|null        // Штрафные
   }
