@@ -75,9 +75,15 @@ class ItemStatus(IntEnum): # Текущий статус задачи или и�
 
 
 class EventStage(IntEnum): # Указание на этап события, либо текущая стадия события
-    BeforeEvent = 0 
+    BeforeEvent = 0
     DuringEvent = 1
     AfterEvent = 2
+
+
+class EventStatus(IntEnum):
+    Default = 1 # Показывать главную
+    BriefReport = 2 # Показывать краткий отчёт
+    DetailReport = 3 # Показывать детальный отчёт
 
 
 class IncidentSeverity(IntEnum): # Серьёзность инцидента
@@ -157,6 +163,7 @@ HTTP 200 OK
       "read_only": bool,          // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool,       // Разрешение на удаление
       "stage": EventStage,        // Текущий этап
+      "status": EventStatus,      // Статус события (главная / краткий отчёт / детальный отчёт)
       "host_team_name": str,      // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
@@ -423,6 +430,7 @@ HTTP 200 OK
       "read_only": bool,             // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool,          // Разрешение на удаление
       "stage": EventStage,           // Текущий этап
+      "status": EventStatus,      // Статус события (главная / краткий отчёт / детальный отчёт)
       "host_team_name": str,         // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
@@ -519,6 +527,7 @@ HTTP 200 OK
       "read_only": bool,             // Разрешение на редактирование (обратный флаг)
       "allow_delete": bool,          // Разрешение на удаление
       "stage": EventStage,           // Текущий этап
+      "status": EventStatus,      // Статус события (главная / краткий отчёт / детальный отчёт)
       "host_team_name": str,         // Название команды хозяев (отображаются первыми/слева)
       "host_team_name_en": str,
       "host_team_logo": url,
