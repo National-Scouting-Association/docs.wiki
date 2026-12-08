@@ -827,7 +827,7 @@ HTTP 200 OK
 
 **Запрос**
 ```javascript
-POST /api/events/tasks/
+POST /api/events/incidents/
 {
       "incident_template": int|null,     // fk на шаблон
       "event": int,                      // fk на событие
