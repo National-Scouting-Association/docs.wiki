@@ -230,7 +230,14 @@ HTTP 200 OK
           "goals_ot": [int, int]|null,      // Голы в овертайме
           "shots_on_goal": [int, int]|null, // Броски
           "penalty": [int, int]|null        // Штрафные
-  }
+      },
+      "fin_data": {
+          "tickets_sold": null,
+          "tickets_quota": null,
+          "tickets_used": null,
+          "ticket_revenue": null,
+          "merch_revenue": null
+      }
 }
 ```
 
