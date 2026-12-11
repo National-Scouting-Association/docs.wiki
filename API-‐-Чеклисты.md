@@ -80,6 +80,12 @@ class EventStage(IntEnum): # Указание на этап события, ли
     AfterEvent = 2
 
 
+class EventSubstage(BaseEnum): # Подэтап события
+    PreliminaryPreps = 1 
+    Preps = 2
+    Show = 3
+
+
 class EventStatus(IntEnum):
     Default = 1 # Показывать главную
     BriefReport = 2 # Показывать краткий отчёт
@@ -562,6 +568,7 @@ HTTP 204 NO CONTENT
   - `event` - id события, самый нужный нам параметр
   - `q` - строка для поиска по параметру `name`
   - `stage` - этап события (int)
+  - `substage` - подэтап события (int)
   - `status` - статус задачи (int)
   - `department` - id отдела 
   - `user` - id пользователя
@@ -587,6 +594,7 @@ HTTP 200 OK
       "checklist_item_template": int|null,    // fk на шаблон задачи
       "event": int,                           // fk на событие
       "stage": EventStage,
+      "substage": EventSubstage,
       "position": int,                        // порядок в пределах события
       "status": ItemStatus,
       "previously_declined": bool,            // Была ранее отклонена при приёмке или нет
@@ -629,6 +637,7 @@ POST /api/events/tasks/
       "checklist_item_template": int|null,    // fk на шаблон задачи
       "event": int,                           // fk на событие
       "stage": EventStage,
+      "substage": EventSubstage,
       "position": int,                        // порядок в пределах события
       "status": ItemStatus,
       "previously_declined": bool,            // Была ранее отклонена при приёмке или нет
@@ -655,6 +664,7 @@ HTTP 200 OK
       "checklist_item_template": int|null,     // fk на шаблон задачи
       "event": int,                            // fk на событие
       "stage": EventStage,
+      "substage": EventSubstage,
       "position": int,                         // порядок в пределах события
       "status": ItemStatus,
       "previously_declined": bool,             // Была ранее отклонена при приёмке или нет
@@ -719,6 +729,7 @@ HTTP 200 OK
       "checklist_item_template": int|null,     // fk на шаблон задачи
       "event": int,                            // fk на событие
       "stage": EventStage,
+      "substage": EventSubstage,
       "position": int,                         // порядок в пределах события
       "status": ItemStatus,
       "previously_declined": bool,             // Была ранее отклонена при приёмке или нет
@@ -797,6 +808,7 @@ HTTP 200 OK
       "event": int,                      // fk на событие
       "checklist_items": [int],          // m2m на задачи 
       "stage": EventStage,
+      "substage": EventSubstage,
       "status": ItemStatus,
       "severity": IncidentSeverity,      // Серьёзность
       "name": str,
@@ -841,6 +853,7 @@ POST /api/events/incidents/
       "incident_template": int|null,     // fk на шаблон
       "event": int,                      // fk на событие
       "stage": EventStage,
+      "substage": EventSubstage,
       "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
@@ -869,6 +882,7 @@ HTTP 200 OK
       "event": int,                      // fk на событие
       "checklist_items": [int],          // id задач 
       "stage": EventStage,
+      "substage": EventSubstage,
       "status": ItemStatus,
       "severity": IncidentSeverity,      // Серьёзность
       "name": str,
@@ -911,6 +925,7 @@ HTTP 200 OK
 PATCH /api/events/incidents/<id>/
 {
       "stage": EventStage,
+      "substage": EventSubstage,
       "severity": IncidentSeverity,      // Серьёзность
       "name": str,
       "description": str,
@@ -937,6 +952,7 @@ HTTP 200 OK
       "event": int,                      // fk на событие
       "checklist_items": [int],          // m2m на задачи 
       "stage": EventStage,
+      "substage": EventSubstage,
       "status": ItemStatus,
       "severity": IncidentSeverity,      // Серьёзность
       "name": str,
@@ -1264,6 +1280,7 @@ HTTP 200 OK
       "id": int,
       "organization": int,
       "stage": EventStage,
+      "substage": EventSubstage,
       "position": int,
       "name": str,
       "description": str,
@@ -1358,6 +1375,7 @@ HTTP 200 OK
           "id": int,
           "organization": int,
           "stage": EventStage,
+          "substage": EventSubstage,
           "position": int,
           "name": str,
           "description": str,
