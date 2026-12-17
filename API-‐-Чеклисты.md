@@ -575,10 +575,10 @@ HTTP 204 NO CONTENT
 
 **Запрос**
 ```javascript
-GET /api/events/<event_id>/financial_data/
+GET /api/events/<event_id>/fin_data/
 ```
 ```javascript
-PATCH /api/events/<event_id>/financial_data/
+PATCH /api/events/<event_id>/fin_data/
 { // Все параметры опциональны
   "tickets_sold": int|null,
   "tickets_quota": int|null,
