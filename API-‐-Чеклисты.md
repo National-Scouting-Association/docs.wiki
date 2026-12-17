@@ -232,11 +232,12 @@ HTTP 200 OK
           "penalty": [int, int]|null        // Штрафные
       },
       "fin_data": {
-          "tickets_sold": null,
-          "tickets_quota": null,
-          "tickets_used": null,
-          "ticket_revenue": null,
-          "merch_revenue": null
+          "tickets_sold": int|null,
+          "tickets_quota": int|null,
+          "tickets_used": int|null,
+          "ticket_revenue": decimal|null,
+          "merch_revenue": decimal|null,
+          "total_revenue": decimal|null
       }
 }
 ```
@@ -493,7 +494,7 @@ HTTP 200 OK
           "incidents_active": int // активных инцидентов
         },
         ...
-      ]
+      ],
     },
     ...
   ]
@@ -566,6 +567,42 @@ DELETE /api/events/<event_id>/
 HTTP 204 NO CONTENT
 ```
 
+
+
+### Финансовые показатели (EventFinancialData)
+- Позволяет получить финансовые показатели по id события, не перезагружая событие целиком
+- Позволяет задать финансовые показатели по id события
+
+**Запрос**
+```javascript
+GET /api/events/<event_id>/financial_data/
+```
+```javascript
+PATCH /api/events/<event_id>/financial_data/
+{ // Все параметры опциональны
+  "tickets_sold": int|null,
+  "tickets_quota": int|null,
+  "tickets_used": int|null,
+  "ticket_revenue": decimal|int|null,
+  "merch_revenue": decimal|int|null,
+  "total_revenue": decimal|int|null
+}
+```
+
+**Ответ**
+```javascript
+{
+  "tickets_sold": int|null,
+  "tickets_quota": int|null,
+  "tickets_used": int|null,
+  "ticket_revenue": decimal|null,
+  "merch_revenue": decimal|null,
+  "total_revenue": decimal|null
+}
+```
+
+
+
 ## Задачи (ChecklistItem)
 
 ### ChecklistItemList
@@ -632,6 +669,7 @@ HTTP 200 OK
   ]
 }
 ```
+
 
 ### ChecklistItemCreate
 - Используется для создания новых задач
